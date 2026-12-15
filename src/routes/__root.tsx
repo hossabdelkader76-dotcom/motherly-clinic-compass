@@ -76,20 +76,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Each content route, / included, can still set its own head() as needed.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "قسم النساء والتوليد" },
-      { name: "description", content: "نظام إدارة قسم النساء والتوليد" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "قسم النساء والتوليد" },
-      { property: "og:description", content: "نظام إدارة قسم النساء والتوليد" },
+      { title: "Motherly Clinic Compass — Obstetrics & Gynecology" },
+      {
+        name: "description",
+        content: "Obstetrics & Gynecology — Management System. Interfaces for admin, doctor, nurse, and patient.",
+      },
+      { name: "author", content: "Motherly Clinic Compass" },
+      { property: "og:title", content: "Obstetrics & Gynecology — Management System" },
+      {
+        property: "og:description",
+        content: "Interfaces for admin, doctor, nurse, and patient.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -97,8 +100,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      },
+      { rel: "icon", href: "/logo.png", type: "image/png" },
+      { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -109,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="en" dir="ltr">
       <head>
         <HeadContent />
       </head>

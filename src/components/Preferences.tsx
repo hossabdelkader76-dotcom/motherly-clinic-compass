@@ -161,6 +161,9 @@ const english: Record<string, string> = {
   "تم إنشاء الحساب وحفظ الدور المطلوب. لا تُفعّل صلاحيات الكادر إلا بعد إعداد وموافقة الأدمن.": "Account created and requested role saved. Staff access requires administrator setup and approval.",
   "جاري إنشاء الحساب...": "Creating account...",
   "تعذر إنشاء الحساب.": "Could not create the account.",
+  "Active Patients": "Active Patients",
+  "Clear-Priced Services": "Clear-Priced Services",
+  "One unified system bringing doctors, nurses, and patients together — appointments, cases, and pricing in one place.": "One unified system bringing doctors, nurses, and patients together — appointments, cases, and pricing in one place.",
 };
 
 type PreferencesContextValue = {
@@ -174,7 +177,7 @@ type PreferencesContextValue = {
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("ar");
+  const [language, setLanguage] = useState<Language>("en");
   const [theme, setTheme] = useState<Theme>("light");
   const [ready, setReady] = useState(false);
 
@@ -182,7 +185,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     try {
       const savedLanguage = localStorage.getItem("clinic-language");
       const savedTheme = localStorage.getItem("clinic-theme");
-      if (savedLanguage === "ar" || savedLanguage === "en") setLanguage(savedLanguage);
+      if (savedLanguage === "en") setLanguage("en");
       if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
     } finally {
       setReady(true);
@@ -203,7 +206,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     theme,
     setLanguage,
     setTheme,
-    t: (text: string) => language === "en" ? english[text] ?? text : text,
+    t: (text: string) => (language === "en" ? english[text] ?? text : text),
   };
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;
@@ -222,17 +225,36 @@ export function PreferencesBar() {
   return (
     <div className="flex items-center gap-2">
       <div className="flex items-center gap-1 rounded-md border bg-background p-1">
-        <button type="button" className={`${controlClass} ${theme === "light" ? "bg-accent" : ""}`} aria-label={language === "ar" ? "الوضع الفاتح" : t("Light mode")} aria-pressed={theme === "light"} title={language === "ar" ? "الوضع الفاتح" : t("Light mode")} onClick={() => setTheme("light")}>
+        <button
+          type="button"
+          className={`${controlClass} ${theme === "light" ? "bg-accent" : ""}`}
+          aria-label={language === "ar" ? "الوضع الفاتح" : t("Light mode")}
+          aria-pressed={theme === "light"}
+          title={language === "ar" ? "الوضع الفاتح" : t("Light mode")}
+          onClick={() => setTheme("light")}
+        >
           <Sun className="size-4" />
         </button>
-        <button type="button" className={`${controlClass} ${theme === "dark" ? "bg-accent" : ""}`} aria-label={language === "ar" ? "الوضع الداكن" : t("Dark mode")} aria-pressed={theme === "dark"} title={language === "ar" ? "الوضع الداكن" : t("Dark mode")} onClick={() => setTheme("dark")}>
+        <button
+          type="button"
+          className={`${controlClass} ${theme === "dark" ? "bg-accent" : ""}`}
+          aria-label={language === "ar" ? "الوضع الداكن" : t("Dark mode")}
+          aria-pressed={theme === "dark"}
+          title={language === "ar" ? "الوضع الداكن" : t("Dark mode")}
+          onClick={() => setTheme("dark")}
+        >
           <Moon className="size-4" />
         </button>
       </div>
       <label className="flex h-10 items-center gap-2 rounded-md border bg-background px-2.5 text-sm">
         <Languages className="size-4 text-muted-foreground" />
         <span className="sr-only">{language === "ar" ? "اللغة" : t("Language")}</span>
-        <select aria-label={language === "ar" ? "اللغة" : t("Language")} className="bg-transparent outline-none" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
+        <select
+          aria-label={language === "ar" ? "اللغة" : t("Language")}
+          className="bg-transparent outline-none"
+          value={language}
+          onChange={(event) => setLanguage(event.target.value as Language)}
+        >
           <option value="ar">العربية</option>
           <option value="en">English</option>
         </select>
