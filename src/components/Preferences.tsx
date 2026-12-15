@@ -1,0 +1,242 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { Languages, Moon, Sun } from "lucide-react";
+
+type Language = "ar" | "en";
+type Theme = "light" | "dark";
+
+const english: Record<string, string> = {
+  "الأدمن": "Admin",
+  "الدكتور": "Doctor",
+  "التمريض": "Nursing",
+  "قسم النساء والتوليد": "Obstetrics & Gynecology",
+  "لوحة الأدمن": "Admin dashboard",
+  "نظرة شاملة على القسم": "Department overview",
+  "الأطباء": "Doctors",
+  "إجمالي الفواتير": "Total bills",
+  "مستحق غير مدفوع": "Outstanding balance",
+  "الأطباء وعدد الحالات": "Doctors and case totals",
+  "الاسم": "Name",
+  "التخصص": "Specialty",
+  "الخبرة": "Experience",
+  "إجمالي الحالات": "Total cases",
+  "ولادات": "Deliveries",
+  "عمليات": "Surgeries",
+  "المواعيد": "Appointments",
+  "مواعيد": "Appointments",
+  "الهاتف": "Phone",
+  "قائمة الأسعار": "Price list",
+  "الخدمة": "Service",
+  "السعر": "Price",
+  "الوردية": "Shift",
+  "القسم": "Ward",
+  "المرضى": "Patients",
+  "السن": "Age",
+  "الحالة": "Status",
+  "الطبيب": "Doctor",
+  "الغرفة": "Room",
+  "المتبقي": "Balance due",
+  "واجهة الدكتور": "Doctor view",
+  "اختر الطبيب": "Choose a doctor",
+  "مريضات حالياً": "Current patients",
+  "مواعيد العيادة": "Clinic schedule",
+  "مواعيد اليوم": "Today's appointments",
+  "الوقت": "Time",
+  "النوع": "Type",
+  "مريضاتي": "My patients",
+  "واجهة التمريض": "Nursing view",
+  "مهام اليوم والمريضات المقيمات": "Today's tasks and inpatients",
+  "مهام اليوم": "Today's tasks",
+  "المريضات المقيمات والعلامات الحيوية": "Inpatients and vital signs",
+  "المريضة": "Patient",
+  "الضغط": "Blood pressure",
+  "النبض": "Pulse",
+  "الحرارة": "Temperature",
+  "الحساسية": "Allergies",
+  "فريق التمريض": "Nursing team",
+  "واجهة المريضة": "Patient view",
+  "اختر المريضة": "Choose a patient",
+  "اليوم": "Day",
+  "من": "From",
+  "إلى": "To",
+  "قائمة أسعار الخدمات": "Service prices",
+  "ملف المريضة": "Patient profile",
+  "أسبوع الحمل": "Pregnancy week",
+  "الطبيب المعالج": "Attending doctor",
+  "التاريخ المرضي": "Medical history",
+  "آخر زيارة": "Last visit",
+  "الزيارة القادمة": "Next visit",
+  "العلامات الحيوية": "Vital signs",
+  "الوزن": "Weight",
+  "الفاتورة": "Bill",
+  "مدفوع": "Paid",
+  "غير مدفوع": "Unpaid",
+  "الإجمالي": "Total",
+  "سنة": "years",
+  "الأسبوع": "Week",
+  "كجم": "kg",
+  "أطباء": "doctors",
+  "خدمة بأسعار واضحة": "services with clear pricing",
+  "نظام واحد يجمع الأطباء والتمريض والمرضى — المواعيد، الحالات، والأسعار في مكان واحد.": "One place for doctors, nurses, and patients to manage appointments, cases, and pricing.",
+  "الأطباء، التمريض، المرضى، الأسعار والإيرادات": "Doctors, nurses, patients, pricing, and revenue",
+  "المواعيد، الحالات، وتفاصيل كل مريضة": "Appointments, cases, and patient details",
+  "المهام، العلامات الحيوية، والغرف": "Tasks, vital signs, and rooms",
+  "ملفي، مواعيدي، والفواتير": "My profile, appointments, and bills",
+  "لوحة الأدمن — قسم النساء والتوليد": "Admin dashboard — Obstetrics & Gynecology",
+  "واجهة الدكتور — قسم النساء والتوليد": "Doctor view — Obstetrics & Gynecology",
+  "واجهة التمريض — قسم النساء والتوليد": "Nursing view — Obstetrics & Gynecology",
+  "واجهة المريضة — قسم النساء والتوليد": "Patient view — Obstetrics & Gynecology",
+  "د. منى عبد الرحمن": "Dr. Mona Abdelrahman",
+  "د. أحمد السيد": "Dr. Ahmed ElSayed",
+  "د. سارة فؤاد": "Dr. Sara Fouad",
+  "هالة محمود": "Hala Mahmoud",
+  "إيمان سعيد": "Eman Saeed",
+  "نورا خالد": "Nora Khaled",
+  "ياسمين حسن": "Yasmin Hassan",
+  "رحاب علي": "Rehab Ali",
+  "دعاء إبراهيم": "Doaa Ibrahim",
+  "مريم عادل": "Mariam Adel",
+  "استشاري نساء وتوليد": "Obstetrics & gynecology consultant",
+  "أخصائي حقن مجهري وعقم": "IVF and infertility specialist",
+  "أخصائي حمل حرج": "High-risk pregnancy specialist",
+  "غرفة الولادة": "Delivery ward",
+  "الإقامة": "Inpatient ward",
+  "الحضانات": "Neonatal unit",
+  "صباحي 8ص - 4م": "Morning 8 AM - 4 PM",
+  "مسائي 4م - 12ص": "Evening 4 PM - 12 AM",
+  "ليلي 12ص - 8ص": "Night 12 AM - 8 AM",
+  "متابعة حمل": "Pregnancy follow-up",
+  "ولادة": "Labor and delivery",
+  "بعد الولادة": "Postpartum",
+  "أمراض نساء": "Gynecology",
+  "كشف عادي": "Standard consultation",
+  "كشف استشاري": "Consultant consultation",
+  "سونار 2D": "2D ultrasound",
+  "سونار 4D": "4D ultrasound",
+  "ولادة طبيعية": "Vaginal delivery",
+  "ولادة قيصرية": "Cesarean delivery",
+  "منظار رحمي": "Hysteroscopy",
+  "تحاليل متابعة حمل": "Pregnancy follow-up tests",
+  "إقامة يوم بالقسم": "One-day inpatient stay",
+  "حضانة يوم": "One-day neonatal care",
+  "السبت": "Saturday",
+  "الأحد": "Sunday",
+  "الاثنين": "Monday",
+  "الثلاثاء": "Tuesday",
+  "الأربعاء": "Wednesday",
+  "الخميس": "Thursday",
+  "الجمعة": "Friday",
+  "استشارة عقم": "Fertility consultation",
+  "مراجعة بعد الولادة": "Postpartum review",
+  "عملية قيصرية": "Cesarean section",
+  "قياس الضغط والنبض": "Check blood pressure and pulse",
+  "إعطاء مسكن ومتابعة النزيف": "Give pain relief and monitor bleeding",
+  "تجهيز للعمليات": "Prepare for surgery",
+  "متابعة الرضاعة": "Monitor breastfeeding",
+  "لا يوجد": "None",
+  "بنسلين": "Penicillin",
+  "حمل أول، سكر حمل مُتحكم فيه": "First pregnancy; gestational diabetes under control",
+  "قيصرية سابقة 2022": "Previous cesarean section in 2022",
+  "ولادة طبيعية منذ يومين": "Vaginal delivery two days ago",
+  "تأخر إنجاب 4 سنوات": "Infertility for four years",
+  "أهلاً": "Hello",
+  "موعدك القادم": "Your next appointment",
+  "مع": "with",
+  "فصيلة الدم": "Blood type",
+  "Light mode": "Light mode",
+  "Dark mode": "Dark mode",
+  "Language": "Language",
+  "قسم النساء والتوليد — نظام الإدارة": "Obstetrics & Gynecology — Management",
+  "إنشاء حساب": "Create account",
+  "أنشئ حساباً واختر نوعه للبدء.": "Create an account and choose your role to get started.",
+  "الاسم الكامل": "Full name",
+  "البريد الإلكتروني": "Email address",
+  "رقم الهاتف (اختياري)": "Phone number (optional)",
+  "كلمة المرور": "Password",
+  "نوع الحساب": "Account type",
+  "مريضة": "Patient",
+  "طبيب": "Doctor",
+  "ممرض/ة": "Nurse",
+  "اختيار الطبيب أو التمريض يحفظ طلبك مع بيانات التسجيل فقط؛ لا تُمنح صلاحيات الكادر قبل إعداد وموافقة الأدمن.": "Choosing doctor or nurse saves a request with the signup data only; staff access requires an administrator workflow and approval.",
+  "تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.": "Account created. Check your email to confirm it.",
+  "تم إنشاء الحساب وحفظ الدور المطلوب. لا تُفعّل صلاحيات الكادر إلا بعد إعداد وموافقة الأدمن.": "Account created and requested role saved. Staff access requires administrator setup and approval.",
+  "جاري إنشاء الحساب...": "Creating account...",
+  "تعذر إنشاء الحساب.": "Could not create the account.",
+};
+
+type PreferencesContextValue = {
+  language: Language;
+  theme: Theme;
+  setLanguage: (language: Language) => void;
+  setTheme: (theme: Theme) => void;
+  t: (text: string) => string;
+};
+
+const PreferencesContext = createContext<PreferencesContextValue | null>(null);
+
+export function PreferencesProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguage] = useState<Language>("ar");
+  const [theme, setTheme] = useState<Theme>("light");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedLanguage = localStorage.getItem("clinic-language");
+      const savedTheme = localStorage.getItem("clinic-theme");
+      if (savedLanguage === "ar" || savedLanguage === "en") setLanguage(savedLanguage);
+      if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
+    } finally {
+      setReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    localStorage.setItem("clinic-language", language);
+    localStorage.setItem("clinic-theme", theme);
+  }, [language, theme, ready]);
+
+  const value = {
+    language,
+    theme,
+    setLanguage,
+    setTheme,
+    t: (text: string) => language === "en" ? english[text] ?? text : text,
+  };
+
+  return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;
+}
+
+export function usePreferences() {
+  const value = useContext(PreferencesContext);
+  if (!value) throw new Error("usePreferences must be used within PreferencesProvider");
+  return value;
+}
+
+export function PreferencesBar() {
+  const { language, theme, setLanguage, setTheme, t } = usePreferences();
+  const controlClass = "grid size-9 place-items-center rounded-md border bg-background text-foreground hover:bg-accent";
+
+  return (
+    <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 rounded-md border bg-background p-1">
+        <button type="button" className={`${controlClass} ${theme === "light" ? "bg-accent" : ""}`} aria-label={language === "ar" ? "الوضع الفاتح" : t("Light mode")} aria-pressed={theme === "light"} title={language === "ar" ? "الوضع الفاتح" : t("Light mode")} onClick={() => setTheme("light")}>
+          <Sun className="size-4" />
+        </button>
+        <button type="button" className={`${controlClass} ${theme === "dark" ? "bg-accent" : ""}`} aria-label={language === "ar" ? "الوضع الداكن" : t("Dark mode")} aria-pressed={theme === "dark"} title={language === "ar" ? "الوضع الداكن" : t("Dark mode")} onClick={() => setTheme("dark")}>
+          <Moon className="size-4" />
+        </button>
+      </div>
+      <label className="flex h-10 items-center gap-2 rounded-md border bg-background px-2.5 text-sm">
+        <Languages className="size-4 text-muted-foreground" />
+        <span className="sr-only">{language === "ar" ? "اللغة" : t("Language")}</span>
+        <select aria-label={language === "ar" ? "اللغة" : t("Language")} className="bg-transparent outline-none" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </div>
+  );
+}

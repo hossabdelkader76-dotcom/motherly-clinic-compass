@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Shell, Panel, Table } from "@/components/Shell";
 import { PatientCard } from "@/components/PatientCard";
 import { patients, services, egp, doctorOf } from "@/data/clinic";
+import { usePreferences } from "@/components/Preferences";
 
 export const Route = createFileRoute("/patient")({
   head: () => ({ meta: [
@@ -17,20 +18,21 @@ export const Route = createFileRoute("/patient")({
 });
 
 function PatientPage() {
+  const { language, t } = usePreferences();
   const [pid, setPid] = useState("p1");
   const p = patients.find((x) => x.id === pid) ?? patients[0]!;
   const doc = doctorOf(p.doctorId);
   return (
-    <Shell title={`أهلاً، ${p.name}`} subtitle={`موعدك القادم: ${p.nextVisit} مع ${doc?.name ?? ""}`}>
-      <select aria-label="اختر المريضة" value={pid} onChange={(e) => setPid(e.target.value)} className="rounded-lg border bg-card px-3 py-2">
-        {patients.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+    <Shell title={`${t("أهلاً")}، ${t(p.name)}`} subtitle={`${t("موعدك القادم")}: ${p.nextVisit} ${doc ? `${t("مع")} ${t(doc.name)}` : ""}`}>
+      <select aria-label={t("اختر المريضة")} value={pid} onChange={(e) => setPid(e.target.value)} className="rounded-lg border bg-card px-3 py-2">
+        {patients.map((x) => <option key={x.id} value={x.id}>{t(x.name)}</option>)}
       </select>
       <PatientCard p={p} />
-      {doc && <Panel title={`مواعيد ${doc.name}`}>
-        <Table head={["اليوم", "من", "إلى"]} rows={doc.schedule.map((s) => [s.day, s.from, s.to])} />
+      {doc && <Panel title={`${t("مواعيد")} ${t(doc.name)}`}>
+        <Table head={["اليوم", "من", "إلى"]} rows={doc.schedule.map((s) => [t(s.day), s.from, s.to])} />
       </Panel>}
       <Panel title="قائمة أسعار الخدمات">
-        <Table head={["الخدمة", "السعر"]} rows={services.map((s) => [s.name, <b className="text-primary">{egp(s.price)}</b>])} />
+        <Table head={["الخدمة", "السعر"]} rows={services.map((s) => [t(s.name), <b className="text-primary">{egp(s.price, language)}</b>])} />
       </Panel>
     </Shell>
   );

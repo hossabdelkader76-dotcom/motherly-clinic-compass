@@ -74,7 +74,8 @@ export const nurseTasks = [
   { time: "14:00", patientId: "p3", task: "متابعة الرضاعة" },
 ];
 
-export const egp = (n: number) => `${n.toLocaleString("ar-EG")} ج.م`;
+export const egp = (n: number, language: "ar" | "en" = "ar") =>
+  `${n.toLocaleString(language === "en" ? "en-US" : "ar-EG")} ${language === "en" ? "EGP" : "ج.م"}`;
 export const doctorOf = (id: string) => doctors.find((d) => d.id === id);
 export const patientOf = (id: string) => patients.find((p) => p.id === id);
 export const billTotal = (p: Patient) => p.bills.reduce((s, b) => s + b.price, 0);
