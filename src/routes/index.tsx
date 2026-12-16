@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { doctors, patients, services } from "@/data/clinic";
 import { PreferencesBar, usePreferences } from "@/components/Preferences";
 import { SignUpForm } from "@/components/SignUpForm";
+import { SignInForm } from "@/components/SignInForm";
+import { roleHome, useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,10 +33,12 @@ const cards = [
   { to: "/doctor", title: "Doctor", desc: "Appointments, cases, and individual patient details" },
   { to: "/nurse", title: "Nurse", desc: "Tasks, vital signs, and rooms" },
   { to: "/patient", title: "Patient", desc: "My profile, appointments, and invoices" },
+  { to: "/library", title: "المكتبة التوعوية", desc: "مقالات قصيرة في الحمل والولادة وصحة المرأة والفحوصات والمتابعة" },
 ] as const;
 
 function Index() {
   const { language, t } = usePreferences();
+  const { session, role, loading, signOut } = useAuth();
   return (
     <div className="min-h-screen bg-hero">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
@@ -69,8 +73,35 @@ function Index() {
           </span>
         </div>
 
-        <div className="mt-8">
-          <SignUpForm />
+        <div className="mt-8 space-y-6">
+          {!loading && session ? (
+            <section className="rounded-2xl border bg-card p-5 shadow-soft sm:p-6">
+              <h2 className="text-xl font-semibold">{t("أنت مسجل الدخول بالفعل.")}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{session.user.email}</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {role && (
+                  <Link
+                    to={roleHome[role]}
+                    className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+                  >
+                    {t("صفحتي")}
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  className="rounded-lg border px-5 py-2.5 text-sm font-semibold hover:bg-accent"
+                >
+                  {t("تسجيل الخروج")}
+                </button>
+              </div>
+            </section>
+          ) : (
+            <>
+              <SignInForm />
+              <SignUpForm />
+            </>
+          )}
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">

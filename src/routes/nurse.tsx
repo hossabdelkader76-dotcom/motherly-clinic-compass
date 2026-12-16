@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireRole } from "@/lib/auth";
 import { useState } from "react";
 import { Shell, Panel, Table, Pill } from "@/components/Shell";
 import { nurses, nurseTasks, patients, patientOf } from "@/data/clinic";
 import { usePreferences } from "@/components/Preferences";
 
 export const Route = createFileRoute("/nurse")({
+  beforeLoad: () => requireRole("nurse"),
   head: () => ({ meta: [
     { title: "واجهة التمريض — قسم النساء والتوليد" },
     { name: "description", content: "مهام التمريض والعلامات الحيوية للمريضات." },

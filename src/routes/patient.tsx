@@ -1,11 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireRole } from "@/lib/auth";
 import { useState } from "react";
 import { Shell, Panel, Table } from "@/components/Shell";
 import { PatientCard } from "@/components/PatientCard";
 import { patients, services, egp, doctorOf } from "@/data/clinic";
 import { usePreferences } from "@/components/Preferences";
+import { ArticleCard } from "@/components/ArticleCard";
+import { articleForCondition } from "@/data/articles";
 
 export const Route = createFileRoute("/patient")({
+  beforeLoad: () => requireRole("patient"),
   head: () => ({ meta: [
     { title: "واجهة المريضة — قسم النساء والتوليد" },
     { name: "description", content: "ملف المريضة ومواعيدها والفواتير وقائمة الأسعار." },
@@ -28,6 +32,16 @@ function PatientPage() {
         {patients.map((x) => <option key={x.id} value={x.id}>{t(x.name)}</option>)}
       </select>
       <PatientCard p={p} />
+      {(() => {
+        const suggested = articleForCondition(p.status);
+        return suggested ? (
+          <Panel title="مقال مقترح لحالتك">
+            <div className="max-w-md">
+              <ArticleCard article={suggested} />
+            </div>
+          </Panel>
+        ) : null;
+      })()}
       {doc && <Panel title={`${t("مواعيد")} ${t(doc.name)}`}>
         <Table head={["اليوم", "من", "إلى"]} rows={doc.schedule.map((s) => [t(s.day), s.from, s.to])} />
       </Panel>}

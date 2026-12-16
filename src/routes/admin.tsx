@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireRole } from "@/lib/auth";
 import { Shell, Panel, Stat, Table, Pill } from "@/components/Shell";
 import { doctors, nurses, patients, services, egp, doctorOf, billTotal, billDue } from "@/data/clinic";
 import { usePreferences } from "@/components/Preferences";
 
 export const Route = createFileRoute("/admin")({
+  beforeLoad: () => requireRole("admin"),
   head: () => ({ meta: [
     { title: "لوحة الأدمن — قسم النساء والتوليد" },
     { name: "description", content: "إدارة الأطباء والتمريض والمرضى والأسعار." },
