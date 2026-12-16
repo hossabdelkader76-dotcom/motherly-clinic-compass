@@ -57,6 +57,14 @@ export function authErrorKey(message: string, fallback: string): string {
     return "كلمة المرور ضعيفة. استخدم كلمة مرور أطول.";
   if (m.includes("rate limit") || m.includes("too many"))
     return "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.";
+  if (m.includes("database error") || m.includes("saving new user"))
+    return "حدث خطأ في قاعدة البيانات أثناء إنشاء الحساب. حاول مرة أخرى لاحقاً.";
+  if (m.includes("sending") && m.includes("email"))
+    return "تعذر إرسال بريد التأكيد. حاول مرة أخرى لاحقاً.";
+  if (m.includes("signups not allowed") || m.includes("signup is disabled"))
+    return "إنشاء الحسابات غير متاح حالياً.";
+  if (m.includes("invalid email") || m.includes("unable to validate email"))
+    return "البريد الإلكتروني غير صالح.";
   return fallback;
 }
 
