@@ -46,6 +46,7 @@ export function SignUpForm() {
       });
 
       if (signUpError) {
+        console.error("[SignUp]", signUpError);
         setError(t(authErrorKey(signUpError.message, "تعذر إنشاء الحساب.")));
         return;
       }

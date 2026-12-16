@@ -171,6 +171,12 @@ const english: Record<string, string> = {
   "هذا البريد مسجل بالفعل. جرّب تسجيل الدخول.": "This email is already registered. Try signing in.",
   "كلمة المرور ضعيفة. استخدم كلمة مرور أطول.": "Weak password. Use a longer password.",
   "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.": "Too many attempts. Wait a moment and try again.",
+  "حدث خطأ في قاعدة البيانات أثناء إنشاء الحساب. حاول مرة أخرى لاحقاً.":
+    "A database error occurred while creating the account. Try again later.",
+  "تعذر إرسال بريد التأكيد. حاول مرة أخرى لاحقاً.":
+    "Could not send the confirmation email. Try again later.",
+  "إنشاء الحسابات غير متاح حالياً.": "Account creation is currently unavailable.",
+  "البريد الإلكتروني غير صالح.": "The email address is invalid.",
   "تم إنشاء الحساب وتسجيل الدخول.": "Account created and signed in.",
   "أنت مسجل الدخول بالفعل.": "You are already signed in.",
   "صفحتي": "My page",
