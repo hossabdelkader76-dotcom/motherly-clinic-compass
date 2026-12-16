@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { usePreferences } from "@/components/Preferences";
+import { authErrorKey } from "@/lib/auth";
 
 type RequestedRole = "patient" | "doctor" | "nurse";
 
@@ -15,14 +16,14 @@ export function SignUpForm() {
   const [role, setRole] = useState<RequestedRole>("patient");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [createdRole, setCreatedRole] = useState<RequestedRole | null>(null);
+  const [created, setCreated] = useState<{ role: RequestedRole; signedIn: boolean } | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     setSubmitting(true);
     setError("");
-    setCreatedRole(null);
+    setCreated(null);
 
     const formData = new FormData(event.currentTarget);
     const fullName = String(formData.get("fullName") ?? "").trim();
@@ -31,10 +32,11 @@ export function SignUpForm() {
     const password = String(formData.get("password") ?? "");
 
     try {
-      const { error: signUpError } = await supabase.auth.signUp({
+      const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: {
+          emailRedirectTo: window.location.origin,
           data: {
             full_name: fullName,
             phone: phone || null,
@@ -44,15 +46,17 @@ export function SignUpForm() {
       });
 
       if (signUpError) {
-        setError(signUpError.message);
+        setError(t(authErrorKey(signUpError.message, "تعذر إنشاء الحساب.")));
         return;
       }
 
-      setCreatedRole(role);
+      // data.session is set when email confirmation is disabled: the user
+      // is already signed in, so don't tell them to check their email.
+      setCreated({ role, signedIn: !!data.session });
       form.reset();
       setRole("patient");
     } catch (signupError) {
-      setError(signupError instanceof Error ? signupError.message : t("تعذر إنشاء الحساب."));
+      setError(t(authErrorKey(signupError instanceof Error ? signupError.message : "", "تعذر إنشاء الحساب.")));
     } finally {
       setSubmitting(false);
     }
@@ -143,13 +147,15 @@ export function SignUpForm() {
             {error}
           </p>
         )}
-        {createdRole && (
+        {created && (
           <p role="status" className="rounded-lg bg-muted p-3 text-sm">
-            {createdRole === "patient"
-              ? t("تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.")
-              : t(
+            {created.role !== "patient"
+              ? t(
                   "تم إنشاء الحساب وحفظ الدور المطلوب. لا تُفعّل صلاحيات الكادر إلا بعد إعداد وموافقة الأدمن.",
-                )}
+                )
+              : created.signedIn
+                ? t("تم إنشاء الحساب وتسجيل الدخول.")
+                : t("تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.")}
           </p>
         )}
 

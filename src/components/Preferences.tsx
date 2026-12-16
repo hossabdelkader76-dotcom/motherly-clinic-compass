@@ -161,6 +161,64 @@ const english: Record<string, string> = {
   "تم إنشاء الحساب وحفظ الدور المطلوب. لا تُفعّل صلاحيات الكادر إلا بعد إعداد وموافقة الأدمن.": "Account created and requested role saved. Staff access requires administrator setup and approval.",
   "جاري إنشاء الحساب...": "Creating account...",
   "تعذر إنشاء الحساب.": "Could not create the account.",
+  "تسجيل الدخول": "Sign in",
+  "تسجيل الخروج": "Sign out",
+  "أدخل بريدك وكلمة المرور للوصول إلى صفحتك.": "Enter your email and password to reach your page.",
+  "جاري تسجيل الدخول...": "Signing in...",
+  "تعذر تسجيل الدخول.": "Could not sign in.",
+  "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Invalid email or password.",
+  "يرجى تأكيد بريدك الإلكتروني أولاً.": "Please confirm your email first.",
+  "هذا البريد مسجل بالفعل. جرّب تسجيل الدخول.": "This email is already registered. Try signing in.",
+  "كلمة المرور ضعيفة. استخدم كلمة مرور أطول.": "Weak password. Use a longer password.",
+  "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.": "Too many attempts. Wait a moment and try again.",
+  "تم إنشاء الحساب وتسجيل الدخول.": "Account created and signed in.",
+  "أنت مسجل الدخول بالفعل.": "You are already signed in.",
+  "صفحتي": "My page",
+  "جاري التحقق من الجلسة...": "Checking session...",
+  "المكتبة التوعوية": "Awareness library",
+  "مقالات قصيرة في الحمل والولادة وصحة المرأة والفحوصات والمتابعة": "Short articles on pregnancy, birth, women's health, checkups, and follow-up",
+  "ابحثي في المقالات": "Search articles",
+  "التصنيفات": "Categories",
+  "الكل": "All",
+  "لا توجد مقالات مطابقة لبحثك.": "No articles match your search.",
+  "مقال تجريبي": "Sample article",
+  "اقرئي المقال": "Read article",
+  "محتوى توعوي فقط، وليس تشخيصاً أو بديلاً عن الكشف الطبي.": "Awareness content only — not a diagnosis or a substitute for medical examination.",
+  "عودة إلى المكتبة": "Back to the library",
+  "التصنيف": "Category",
+  "المصدر": "Source",
+  "مراجعة الطبيب": "Reviewed by",
+  "تاريخ النشر": "Published",
+  "قيد التحديد": "TBD",
+  "هذا مقال تجريبي لعرض الشكل فقط، ويُستبدل بمقال مُراجَع قبل الإطلاق.": "This is a sample article showing the layout only; it will be replaced with a reviewed article before launch.",
+  "هل تحتاجين إلى كشف أو متابعة؟": "Need a checkup or follow-up?",
+  "احجزي موعداً مع أحد أطباء القسم لمناقشة حالتك.": "Book an appointment with one of the department's doctors to discuss your case.",
+  "احجزي موعداً": "Book an appointment",
+  "مقالات ذات صلة": "Related articles",
+  "مقال مقترح لحالتك": "Suggested article for your condition",
+  "إدارة مقالات المكتبة": "Manage library articles",
+  "إضافة وتعديل مقالات المكتبة التوعوية": "Add and edit awareness library articles",
+  "هذه اللوحة محلية حالياً: التعديلات لا تُحفظ بعد، وستُربط بجدول المقالات في قاعدة البيانات.": "This panel is local-only for now: edits are not saved yet and will be wired to the articles table in the database.",
+  "تعديل مقال": "Edit article",
+  "إضافة مقال": "Add article",
+  "العنوان بالعربية": "Title (Arabic)",
+  "العنوان بالإنجليزية": "Title (English)",
+  "تجريبي / مسودة": "Sample / draft",
+  "منشور": "Published",
+  "ملخص بالعربية": "Summary (Arabic)",
+  "ملخص بالإنجليزية": "Summary (English)",
+  "النص بالعربية": "Body (Arabic)",
+  "النص بالإنجليزية": "Body (English)",
+  "المصدر (مجلة علمية أو جهة طبية)": "Source (journal or medical body)",
+  "الطبيب المُراجِع": "Reviewing doctor",
+  "رابط الصورة": "Image URL",
+  "وسوم الحالة (مفصولة بفواصل)": "Condition tags (comma-separated)",
+  "حفظ التعديل": "Save changes",
+  "إضافة المقال": "Add the article",
+  "إلغاء": "Cancel",
+  "المقالات الحالية": "Current articles",
+  "تعديل": "Edit",
+  "حذف": "Delete",
   "Active Patients": "Active Patients",
   "Clear-Priced Services": "Clear-Priced Services",
   "One unified system bringing doctors, nurses, and patients together — appointments, cases, and pricing in one place.": "One unified system bringing doctors, nurses, and patients together — appointments, cases, and pricing in one place.",
@@ -177,7 +235,7 @@ type PreferencesContextValue = {
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("ar");
   const [theme, setTheme] = useState<Theme>("light");
   const [ready, setReady] = useState(false);
 
@@ -185,7 +243,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     try {
       const savedLanguage = localStorage.getItem("clinic-language");
       const savedTheme = localStorage.getItem("clinic-theme");
-      if (savedLanguage === "en") setLanguage("en");
+      if (savedLanguage === "ar" || savedLanguage === "en") setLanguage(savedLanguage);
       if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
     } finally {
       setReady(true);

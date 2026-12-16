@@ -13,11 +13,11 @@ export function PatientCard({ p }: { p: Patient }) {
         <Info k="الحساسية" v={t(p.allergies)} /><Info k="التاريخ المرضي" v={t(p.history)} />
         <Info k="آخر زيارة" v={p.lastVisit} /><Info k="الزيارة القادمة" v={p.nextVisit} />
       </div>
-      <h3 className="mt-5 mb-2 font-semibold">العلامات الحيوية</h3>
+      <h3 className="mt-5 mb-2 font-semibold">{t("العلامات الحيوية")}</h3>
       <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
         <Info k="الضغط" v={p.vitals.bp} /><Info k="النبض" v={p.vitals.pulse} /><Info k="الحرارة" v={`${p.vitals.temp}°`} /><Info k="الوزن" v={`${p.vitals.weight} ${t("كجم")}`} />
       </div>
-      <h3 className="mt-5 mb-2 font-semibold">الفاتورة</h3>
+      <h3 className="mt-5 mb-2 font-semibold">{t("الفاتورة")}</h3>
       <Table head={["الخدمة", "السعر", "الحالة"]} rows={p.bills.map((b) => [t(b.service), egp(b.price, language), b.paid ? t("مدفوع") : <span className="text-destructive">{t("غير مدفوع")}</span>])} />
       <div className="mt-3 flex justify-between text-sm"><span>{t("الإجمالي")}: <b>{egp(billTotal(p), language)}</b></span><span>{t("المتبقي")}: <b className="text-destructive">{egp(billDue(p), language)}</b></span></div>
     </Panel>

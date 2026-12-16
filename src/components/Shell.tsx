@@ -1,16 +1,39 @@
-import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { useEffect, type ReactNode } from "react";
 import { PreferencesBar, usePreferences } from "@/components/Preferences";
+import { roleHome, useAuth, type AppRole } from "@/lib/auth";
 
 const roles = [
-  { to: "/admin", label: "الأدمن" },
-  { to: "/doctor", label: "الدكتور" },
-  { to: "/nurse", label: "التمريض" },
-  { to: "/patient", label: "المريضة" },
+  { to: "/admin", label: "الأدمن", role: "admin" },
+  { to: "/doctor", label: "الدكتور", role: "doctor" },
+  { to: "/nurse", label: "التمريض", role: "nurse" },
+  { to: "/patient", label: "المريضة", role: "patient" },
 ] as const;
 
-export function Shell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
+export function Shell({ title, subtitle, requiredRole, children }: { title: string; subtitle: string; requiredRole?: AppRole; children: ReactNode }) {
   const { t } = usePreferences();
+  const { session, role, loading, signOut } = useAuth();
+  const navigate = useNavigate();
+  const pathname = useLocation({ select: (location) => location.pathname });
+
+  // Client-side gate for direct URL entry / refresh: the session lives in
+  // browser storage, so beforeLoad cannot check it during SSR. Until the
+  // check resolves we render a placeholder instead of page content.
+  const required = requiredRole ?? (roles.find((r) => r.to === pathname)?.role as AppRole | undefined);
+  const allowed =
+    !loading && !!session && !!role && (role === "admin" || !required || role === required);
+
+  useEffect(() => {
+    if (loading) return;
+    if (!session || !role) {
+      void navigate({ to: "/" });
+    } else if (required && role !== "admin" && role !== required) {
+      void navigate({ to: roleHome[role] });
+    }
+  }, [loading, session, role, required, navigate]);
+
+  const visibleRoles = roles.filter((r) => role === "admin" || r.role === role);
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b bg-card">
@@ -24,11 +47,22 @@ export function Shell({ title, subtitle, children }: { title: string; subtitle: 
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav className="flex gap-1 overflow-x-auto">
-              {roles.map((r) => (
+              <Link to="/library" className="whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
+                activeProps={{ className: "bg-primary !text-primary-foreground" }}>{t("المكتبة التوعوية")}</Link>
+              {visibleRoles.map((r) => (
                 <Link key={r.to} to={r.to} className="whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
                   activeProps={{ className: "bg-primary !text-primary-foreground" }}>{t(r.label)}</Link>
               ))}
             </nav>
+            {session && (
+              <button
+                type="button"
+                className="whitespace-nowrap rounded-full border px-4 py-1.5 text-sm hover:bg-accent"
+                onClick={() => void signOut().then(() => navigate({ to: "/" }))}
+              >
+                {t("تسجيل الخروج")}
+              </button>
+            )}
             <div className="hidden sm:block"><PreferencesBar /></div>
           </div>
         </div>
@@ -36,7 +70,9 @@ export function Shell({ title, subtitle, children }: { title: string; subtitle: 
       <main className="mx-auto max-w-6xl px-4 py-8">
         <h1 className="text-2xl font-bold sm:text-3xl">{t(title)}</h1>
         <p className="mt-1 text-muted-foreground">{t(subtitle)}</p>
-        <div className="mt-6 space-y-6">{children}</div>
+        <div className="mt-6 space-y-6">
+          {allowed ? children : <p className="text-muted-foreground">{t("جاري التحقق من الجلسة...")}</p>}
+        </div>
       </main>
     </div>
   );
