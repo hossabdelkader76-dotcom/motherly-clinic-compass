@@ -49,8 +49,13 @@ function createSupabaseFetch(supabaseUrl: string, supabaseKey: string): typeof f
 function createSupabaseClient() {
   // Use import.meta.env for client-side (Vite build-time replacement)
   // Fall back to process.env for SSR (server-side rendering)
-  const SUPABASE_URL = import.meta.env['VITE_SUPABASE_URL'] || process.env['SUPABASE_URL'];
-  const SUPABASE_PUBLISHABLE_KEY = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] || process.env['SUPABASE_PUBLISHABLE_KEY'];
+  // Fallback publishable values (public by design, safe in the browser bundle)
+  // so the site does not crash when Vercel env vars are not set.
+  // Env vars take precedence and override these when configured.
+  const FALLBACK_SUPABASE_URL = 'https://c--85562f17-eca3-4e15-b338-f30dfa92610e-prod.lovable.cloud';
+  const FALLBACK_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_69K2eNo-XUi90ksnmjVMdA_fQZ8KEQz';
+  const SUPABASE_URL = import.meta.env['VITE_SUPABASE_URL'] || process.env['SUPABASE_URL'] || FALLBACK_SUPABASE_URL;
+  const SUPABASE_PUBLISHABLE_KEY = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] || process.env['SUPABASE_PUBLISHABLE_KEY'] || FALLBACK_SUPABASE_PUBLISHABLE_KEY;
 
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     const missing = [
