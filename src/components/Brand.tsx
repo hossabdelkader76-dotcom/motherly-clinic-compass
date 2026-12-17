@@ -5,7 +5,11 @@ import { usePreferences } from "@/components/Preferences";
 export function Brand({ compact = false }: { compact?: boolean }) {
   const { t } = usePreferences();
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label={t("زهراء")}>
+    <Link
+      to="/"
+      className="btn-grow flex items-center gap-2.5 rounded-xl"
+      aria-label={`${t("زهراء")} — ${t("الرئيسية")}`}
+    >
       <img
         src="/logo-icon.svg"
         alt=""
@@ -33,9 +37,13 @@ export function BrandFooter() {
   return (
     <footer className="border-t bg-card">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-sm text-muted-foreground">
-        <span className="font-bold text-foreground">
+        <Link
+          to="/"
+          className="nav-grow font-bold text-foreground"
+          aria-label={`${t("زهراء")} — ${t("الرئيسية")}`}
+        >
           {t("زهراء")} <span className="font-medium text-primary">| ZAHRAA</span>
-        </span>
+        </Link>
         <span>{t("رعاية متكاملة لصحة المرأة")}</span>
       </div>
     </footer>

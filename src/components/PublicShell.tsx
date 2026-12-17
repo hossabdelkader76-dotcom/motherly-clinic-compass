@@ -30,10 +30,16 @@ export function PublicShell({
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <nav className="flex gap-1 overflow-x-auto">
+            <nav className="flex gap-1 overflow-x-auto" aria-label={t("الرئيسية")}>
+              <Link
+                to="/"
+                className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold text-muted-foreground hover:bg-accent hover:text-foreground"
+              >
+                {t("الرئيسية")}
+              </Link>
               <Link
                 to="/library"
-                className="whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
+                className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
                 activeProps={{ className: "bg-primary !text-primary-foreground" }}
               >
                 {t("المكتبة التوعوية")}
@@ -41,14 +47,14 @@ export function PublicShell({
               {session && role ? (
                 <Link
                   to={roleHome[role]}
-                  className="whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
+                  className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
                 >
                   {t("صفحتي")}
                 </Link>
               ) : (
                 <Link
                   to="/"
-                  className="whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
+                  className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
                 >
                   {t("تسجيل الدخول")}
                 </Link>

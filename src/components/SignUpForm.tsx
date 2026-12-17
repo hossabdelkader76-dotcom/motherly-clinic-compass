@@ -196,7 +196,7 @@ export function SignUpForm() {
             {roles.map((option) => (
               <label
                 key={option.value}
-                className={`flex cursor-pointer items-center gap-2 rounded-lg border p-3 text-sm ${
+                className={`hover-grow flex cursor-pointer items-center gap-2 rounded-lg border p-3 text-sm ${
                   role === option.value ? "border-primary bg-primary/5" : "bg-background"
                 }`}
               >

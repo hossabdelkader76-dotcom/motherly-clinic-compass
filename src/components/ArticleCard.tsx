@@ -9,7 +9,7 @@ export function ArticleCard({ article }: { article: Article }) {
     <Link
       to="/library/$slug"
       params={{ slug: article.slug }}
-      className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-soft transition hover:-translate-y-0.5 hover:border-primary"
+      className="hover-grow group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-soft"
     >
       {article.imageUrl ? (
         <img src={article.imageUrl} alt="" className="h-36 w-full object-cover" />

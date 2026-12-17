@@ -46,11 +46,12 @@ export function Shell({ title, subtitle, requiredRole, children }: { title: stri
             <div className="sm:hidden"><PreferencesBar /></div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <nav className="flex gap-1 overflow-x-auto">
-              <Link to="/library" className="whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
+            <nav className="flex gap-1 overflow-x-auto" aria-label={t("الرئيسية")}>
+              <Link to="/" className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold text-muted-foreground hover:bg-accent hover:text-foreground">{t("الرئيسية")}</Link>
+              <Link to="/library" className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
                 activeProps={{ className: "bg-primary !text-primary-foreground" }}>{t("المكتبة التوعوية")}</Link>
               {visibleRoles.map((r) => (
-                <Link key={r.to} to={r.to} className="whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
+                <Link key={r.to} to={r.to} className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent"
                   activeProps={{ className: "bg-primary !text-primary-foreground" }}>{t(r.label)}</Link>
               ))}
             </nav>

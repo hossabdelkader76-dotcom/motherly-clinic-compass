@@ -185,6 +185,7 @@ const english: Record<string, string> = {
   "أنت مسجل الدخول بالفعل.": "You are already signed in.",
   "صفحتي": "My page",
   "جاري التحقق من الجلسة...": "Checking session...",
+  "الرئيسية": "Home",
   "المكتبة التوعوية": "Awareness library",
   "مقالات قصيرة في الحمل والولادة وصحة المرأة والفحوصات والمتابعة": "Short articles on pregnancy, birth, women's health, checkups, and follow-up",
   "ابحثي في المقالات": "Search articles",

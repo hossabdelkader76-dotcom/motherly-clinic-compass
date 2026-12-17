@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { PreferencesBar, usePreferences } from "@/components/Preferences";
+import { Brand } from "@/components/Brand";
 import { FieldError, PasswordField, focusFirstInvalid } from "@/components/form-fields";
 import { authErrorKey } from "@/lib/auth";
 import {
@@ -88,7 +89,22 @@ function ResetPasswordPage() {
   return (
     <div className="min-h-screen bg-hero">
       <div className="mx-auto max-w-xl px-4 py-6 sm:py-10">
-        <div className="flex justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Brand />
+          <nav className="flex items-center gap-1" aria-label={t("الرئيسية")}>
+            <Link
+              to="/"
+              className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              {t("الرئيسية")}
+            </Link>
+            <Link
+              to="/library"
+              className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              {t("المكتبة التوعوية")}
+            </Link>
+          </nav>
           <PreferencesBar />
         </div>
 
@@ -108,7 +124,7 @@ function ResetPasswordPage() {
               </p>
               <Link
                 to="/"
-                className="mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+                className="btn-grow mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 {t("تسجيل الدخول")}
               </Link>

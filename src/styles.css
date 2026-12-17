@@ -190,6 +190,92 @@ body {
     var(--background);
 }
 
+/*
+ * Hover-grow affordance: clickable things visibly grow on hover so users
+ * can tell they are interactive. Transform-only (no layout shift), gated to
+ * hover-capable devices so touch does not get stuck hover states, mirrored
+ * on :focus-visible for keyboard users, and disabled for reduced motion.
+ * Plain <button>s grow globally; link-buttons use .btn-grow, nav pills use
+ * .nav-grow, and clickable cards use .hover-grow.
+ */
+.hover-grow,
+.btn-grow,
+.nav-grow {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.hover-grow {
+  cursor: pointer;
+}
+
+.hover-grow:disabled {
+  cursor: not-allowed;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hover-grow:not(:disabled):hover,
+  .hover-grow:not(:disabled):focus-visible,
+  .hover-grow:has(:focus-visible) {
+    transform: translateY(-2px) scale(1.025);
+    border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
+    box-shadow: 0 18px 38px -16px color-mix(in oklab, oklch(0.26 0.065 262) 38%, transparent);
+  }
+
+  .btn-grow:hover,
+  .btn-grow:focus-visible,
+  button:not(:disabled):hover {
+    transform: translateY(-1px) scale(1.03);
+  }
+
+  .btn-grow:hover,
+  .btn-grow:focus-visible {
+    box-shadow: 0 12px 26px -12px color-mix(in oklab, var(--primary) 65%, transparent);
+  }
+
+  .nav-grow:hover,
+  .nav-grow:focus-visible {
+    transform: translateY(-1px) scale(1.05);
+  }
+
+  .hover-grow:not(:disabled):active,
+  .btn-grow:active,
+  .nav-grow:active,
+  button:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+.hover-grow:focus-visible,
+.btn-grow:focus-visible,
+.nav-grow:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-grow,
+  .btn-grow,
+  .nav-grow,
+  button:not(:disabled) {
+    transition: none;
+  }
+}
+
 /* Indeterminate top progress bar for pending route transitions (__root.tsx). */
 @keyframes route-progress {
   0% {

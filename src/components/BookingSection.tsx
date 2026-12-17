@@ -51,7 +51,7 @@ async function fetchBusySlots(doctorId: string): Promise<string[]> {
 
 const labelClass = "grid gap-1.5 text-sm font-medium";
 const choiceClass = (selected: boolean) =>
-  `rounded-xl border p-3 text-start transition ${
+  `hover-grow rounded-xl border p-3 text-start ${
     selected ? "border-primary bg-primary/5 ring-1 ring-primary" : "bg-background hover:bg-accent"
   }`;
 

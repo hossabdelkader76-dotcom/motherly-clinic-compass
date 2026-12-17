@@ -124,18 +124,39 @@ function Index() {
       <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Brand />
+          <nav className="flex gap-1" aria-label={t("الرئيسية")}>
+            <Link
+              to="/"
+              aria-current="page"
+              className="nav-grow whitespace-nowrap rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground"
+            >
+              {t("الرئيسية")}
+            </Link>
+            <Link
+              to="/library"
+              className="nav-grow whitespace-nowrap rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              {t("المكتبة التوعوية")}
+            </Link>
+          </nav>
           <PreferencesBar />
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-6">
-          <img
-            src="/logo.svg"
-            alt="ZAHRAA | زهراء"
-            width={512}
-            height={560}
-            decoding="async"
-            className="h-36 w-auto rounded-3xl border bg-card object-contain p-2 shadow-soft sm:h-44"
-          />
+          <Link
+            to="/"
+            aria-label={`${t("زهراء")} — ${t("الرئيسية")}`}
+            className="hover-grow rounded-3xl"
+          >
+            <img
+              src="/logo.svg"
+              alt="ZAHRAA | زهراء"
+              width={512}
+              height={560}
+              decoding="async"
+              className="h-36 w-auto rounded-3xl border bg-card object-contain p-2 shadow-soft sm:h-44"
+            />
+          </Link>
           <div className="min-w-64 flex-1">
             <p className="inline-block rounded-full border border-primary/30 bg-card px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">
               {t("رعاية متكاملة لصحة المرأة")}
@@ -194,7 +215,7 @@ function Index() {
                 {role && (
                   <Link
                     to={roleHome[role]}
-                    className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+                    className="btn-grow inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
                   >
                     {t("صفحتي")}
                   </Link>
@@ -222,7 +243,7 @@ function Index() {
               key={c.to}
               to={c.to}
               onClick={(event) => handleCardClick(event, c.requiresAuth)}
-              className="group rounded-2xl border bg-card p-6 shadow-soft transition hover:-translate-y-0.5 hover:border-primary"
+              className="hover-grow group rounded-2xl border bg-card p-6 shadow-soft"
             >
               <div className="text-xl font-semibold group-hover:text-primary">
                 {t(c.title)} {language === "ar" ? "←" : "→"}

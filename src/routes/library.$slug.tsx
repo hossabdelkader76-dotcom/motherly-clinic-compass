@@ -41,7 +41,10 @@ function ArticlePage() {
       title={article.title[language]}
       subtitle={article.summary[language]}
     >
-      <Link to="/library" className="inline-block text-sm font-medium text-primary hover:underline">
+      <Link
+        to="/library"
+        className="nav-grow inline-block rounded-full text-sm font-medium text-primary hover:underline"
+      >
         {language === "ar" ? "→" : "←"} {t("عودة إلى المكتبة")}
       </Link>
 
@@ -90,7 +93,7 @@ function ArticlePage() {
           </p>
           <Link
             to={session && role === "patient" ? "/patient" : "/"}
-            className="mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+            className="btn-grow mt-4 inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
           >
             {t("احجزي موعداً")}
           </Link>
