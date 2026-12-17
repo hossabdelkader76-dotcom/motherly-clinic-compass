@@ -50,7 +50,11 @@ export function authErrorKey(
     m.includes("signup is disabled")
   )
     return "تسجيل الدخول بالبريد الإلكتروني غير مفعّل حالياً. تواصل مع إدارة القسم.";
-  if (m.includes("invalid email") || m.includes("unable to validate email"))
+  if (
+    m.includes("invalid email") ||
+    m.includes("unable to validate email") ||
+    m.includes("email address is not allowed")
+  )
     return "البريد الإلكتروني غير صالح.";
 
   // Network / offline: Supabase wraps fetch failures in
