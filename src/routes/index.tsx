@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { X } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { doctors, services } from "@/data/clinic";
+import { fetchHomeCounts } from "@/lib/clinic-data";
 import { PreferencesBar, usePreferences } from "@/components/Preferences";
 import { SignUpForm } from "@/components/SignUpForm";
 import { SignInForm } from "@/components/SignInForm";
@@ -70,6 +72,15 @@ function Index() {
   const { language, t } = usePreferences();
   const { session, role, loading, signOut } = useAuth();
   const { notice: searchNotice } = Route.useSearch();
+  // Live doctor/service counts when signed in (RLS blocks anon reads);
+  // logged-out visitors keep the static fallback counts.
+  const countsQuery = useQuery({
+    queryKey: ["clinic", "home-counts"],
+    queryFn: fetchHomeCounts,
+    enabled: !!session,
+  });
+  const doctorCount = countsQuery.data?.doctors ?? doctors.length;
+  const serviceCount = countsQuery.data?.services ?? services.length;
   const [notice, setNotice] = useState<HomeNotice | null>(searchNotice ?? null);
   const [highlightSignIn, setHighlightSignIn] = useState(false);
   const noticeRef = useRef<HTMLDivElement>(null);
@@ -123,10 +134,10 @@ function Index() {
 
         <div className="mt-6 flex flex-wrap gap-6 text-sm text-muted-foreground">
           <span>
-            <b className="text-foreground">{doctors.length}</b> {t("الأطباء")}
+            <b className="text-foreground">{doctorCount}</b> {t("الأطباء")}
           </span>
           <span>
-            <b className="text-foreground">{services.length}</b> {t("خدمة بأسعار واضحة")}
+            <b className="text-foreground">{serviceCount}</b> {t("خدمة بأسعار واضحة")}
           </span>
         </div>
 

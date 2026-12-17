@@ -267,6 +267,22 @@ const english: Record<string, string> = {
   "مقال تجريبي: الفحوصات والمتابعة": "Sample: Checkups & follow-up",
   "مقال تجريبي: التوعية بسرطان عنق الرحم": "Sample: Cervical cancer awareness",
   "يُستبدل بمقال مُراجَع": "replace with reviewed article",
+  "جاري تحميل البيانات...": "Loading data...",
+  "تعذر تحميل البيانات. حاول مرة أخرى.": "Could not load the data. Please try again.",
+  "غير مسجل": "Not recorded",
+  "لا يوجد طبيب معيّن بعد": "No doctor assigned yet",
+  "لا توجد مريضات بعد.": "No patients yet.",
+  "لا توجد مواعيد بعد.": "No appointments yet.",
+  "لا توجد مهام بعد.": "No tasks yet.",
+  "لا توجد مريضات مقيمات حالياً.": "No inpatients right now.",
+  "لا توجد فواتير بعد.": "No bills yet.",
+  "لا يوجد موعد قادم": "No upcoming appointment",
+  "مواعيدي": "My appointments",
+  "التاريخ": "Date",
+  "لا يوجد ملف مريضة مرتبط بحسابك بعد. تواصل مع إدارة القسم لإنشاء ملفك.":
+    "No patient record is linked to your account yet. Please contact the department administration to create your file.",
+  "لا توجد مريضات لهذا الطبيب بعد.": "No patients for this doctor yet.",
+  "مواعيد الطبيب وحالاته": "Doctor appointments and cases",
 };
 
 /**
