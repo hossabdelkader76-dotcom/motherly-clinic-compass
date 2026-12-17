@@ -26,18 +26,25 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "نظام واحد يجمع الأطباء والتمريض والمرضى — المواعيد، الحالات، والأسعار في مكان واحد.",
+          "One system for doctors, nursing, and patients — appointments, cases, and pricing in one place.",
       },
-      { property: "og:title", content: "قسم النساء والتوليد — نظام الإدارة" },
+      { property: "og:title", content: "Obstetrics & Gynecology — Management System" },
       {
         property: "og:description",
-        content: "واجهات للأدمن والدكتور والتمريض والمريضة.",
+        content: "Dashboards for admin, doctors, nursing, and patients — appointments, cases, and pricing in one place.",
       },
       { property: "og:image", content: "https://motherly-clinic-compass.vercel.app/logo.png" },
       { property: "og:url", content: "https://motherly-clinic-compass.vercel.app" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://motherly-clinic-compass.vercel.app/logo.png" },
+      { name: "twitter:title", content: "Obstetrics & Gynecology — Management System" },
+      {
+        name: "twitter:description",
+        content: "Dashboards for admin, doctors, nursing, and patients — appointments, cases, and pricing in one place.",
+      },
+      { property: "og:site_name", content: "Motherly Clinic Compass" },
+      { property: "og:locale", content: "en_US" },
     ],
   }),
   component: Index,

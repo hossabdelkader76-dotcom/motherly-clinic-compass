@@ -134,13 +134,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "قسم النساء والتوليد — نظام الإدارة" },
       {
         name: "description",
-        content: "نظام إدارة قسم النساء والتوليد. واجهات للأدمن والدكتور والتمريض والمريضة.",
+        content: "Obstetrics & Gynecology department management system. Dashboards for admin, doctors, nursing, and patients.",
       },
       { name: "author", content: "Motherly Clinic Compass" },
-      { property: "og:title", content: "قسم النساء والتوليد — نظام الإدارة" },
+      { property: "og:title", content: "Obstetrics & Gynecology — Management System" },
       {
         property: "og:description",
-        content: "واجهات للأدمن والدكتور والتمريض والمريضة.",
+        content: "Dashboards for admin, doctors, nursing, and patients — appointments, cases, and pricing in one place.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
