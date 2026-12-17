@@ -20,6 +20,7 @@ export function authErrorKey(
   const message = typeof error === "string" ? error : (error?.message ?? "");
   const status = typeof error === "string" ? undefined : error?.status;
   const name = typeof error === "string" ? "" : (error?.name ?? "");
+  const code = typeof error === "string" ? "" : (error?.code ?? "");
   const m = message.toLowerCase();
 
   if (m.includes("invalid login credentials")) return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
@@ -37,8 +38,18 @@ export function authErrorKey(
     return "حدث خطأ في قاعدة البيانات أثناء إنشاء الحساب. حاول مرة أخرى لاحقاً.";
   if (m.includes("sending") && m.includes("email"))
     return "تعذر إرسال بريد التأكيد. حاول مرة أخرى لاحقاً.";
-  if (m.includes("signups not allowed") || m.includes("signup is disabled"))
-    return "إنشاء الحسابات غير متاح حالياً.";
+  // Email provider switched off in Supabase Auth settings: sign-up returns
+  // "Email signups are disabled", sign-in "Email logins are disabled", both
+  // with code email_provider_disabled. Surface that instead of a generic
+  // failure so it reads as a configuration issue, not wrong credentials.
+  if (
+    code === "email_provider_disabled" ||
+    m.includes("email signups are disabled") ||
+    m.includes("email logins are disabled") ||
+    m.includes("signups not allowed") ||
+    m.includes("signup is disabled")
+  )
+    return "تسجيل الدخول بالبريد الإلكتروني غير مفعّل حالياً. تواصل مع إدارة القسم.";
   if (m.includes("invalid email") || m.includes("unable to validate email"))
     return "البريد الإلكتروني غير صالح.";
 

@@ -173,6 +173,8 @@ const english: Record<string, string> = {
   "تعذر إرسال بريد التأكيد. حاول مرة أخرى لاحقاً.":
     "Could not send the confirmation email. Try again later.",
   "إنشاء الحسابات غير متاح حالياً.": "Account creation is currently unavailable.",
+  "تسجيل الدخول بالبريد الإلكتروني غير مفعّل حالياً. تواصل مع إدارة القسم.":
+    "Email sign-in is not enabled yet. Please contact the department administration.",
   "البريد الإلكتروني غير صالح.": "The email address is invalid.",
   "تم إنشاء الحساب وتسجيل الدخول.": "Account created and signed in.",
   "أنت مسجل الدخول بالفعل.": "You are already signed in.",

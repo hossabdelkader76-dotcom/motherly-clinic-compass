@@ -77,6 +77,22 @@ describe("authErrorKey", () => {
     ).toContain("قاعدة البيانات");
   });
 
+  it("surfaces a disabled email provider instead of a generic failure", () => {
+    const disabled = "تسجيل الدخول بالبريد الإلكتروني غير مفعّل حالياً. تواصل مع إدارة القسم.";
+    expect(
+      authErrorKey(
+        { message: "Email signups are disabled", status: 400, code: "email_provider_disabled" },
+        fallback,
+      ),
+    ).toBe(disabled);
+    expect(
+      authErrorKey(
+        { message: "Email logins are disabled", status: 422, code: "email_provider_disabled" },
+        fallback,
+      ),
+    ).toBe(disabled);
+  });
+
   it("falls back for unknown errors and accepts bare strings", () => {
     expect(authErrorKey({ message: "Something odd" }, fallback)).toBe(fallback);
     expect(authErrorKey("Invalid login credentials", fallback)).toContain("غير صحيحة");
