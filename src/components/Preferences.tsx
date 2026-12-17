@@ -283,6 +283,48 @@ const english: Record<string, string> = {
     "No patient record is linked to your account yet. Please contact the department administration to create your file.",
   "لا توجد مريضات لهذا الطبيب بعد.": "No patients for this doctor yet.",
   "مواعيد الطبيب وحالاته": "Doctor appointments and cases",
+  "حجز موعد": "Book an appointment",
+  "أنشئي ملفك أولاً حتى تكون حالتك مسجلة بدقة قبل الحجز.":
+    "Create your profile first so your status is recorded accurately before booking.",
+  "أكملي بيانات ملفك حتى تكون حالتك مسجلة بدقة قبل الحجز.":
+    "Complete your profile so your status is recorded accurately before booking.",
+  "رقم الهاتف": "Phone number",
+  "اختر": "Choose",
+  "حفظ الملف والمتابعة للحجز": "Save profile and continue to booking",
+  "تعذر حفظ الملف. حاول مرة أخرى، وإذا استمرت المشكلة تواصل مع إدارة القسم.":
+    "Could not save your profile. Try again, and if it persists contact the department administration.",
+  "تم حفظ ملفك.": "Your profile has been saved.",
+  "تعديل ملفي": "Edit my profile",
+  "اختر سبب الزيارة والطبيب، ثم التاريخ والوقت المناسبين خلال الأيام الأربعة عشر القادمة.":
+    "Choose the visit purpose and doctor, then a date and time in the next 14 days.",
+  "سبب الزيارة": "Visit purpose",
+  "زيارة القسم وتقييم الملف": "Department visit and profile assessment",
+  "زيارة القسم لتقييم حالتك وتسجيلها بدقة في ملفك.":
+    "Visit the department to assess your condition and record it accurately in your file.",
+  "خدمة محددة": "A specific service",
+  "احجزي خدمة بعينها مثل السونار رباعي الأبعاد مع طبيب من اختيارك.":
+    "Book a specific service, such as a 4D ultrasound, with a doctor of your choice.",
+  "لا توجد خدمات متاحة حالياً.": "No services are available right now.",
+  "لا يوجد أطباء متاحون للحجز حالياً.": "No doctors are available for booking right now.",
+  "لا توجد مواعيد عيادة مسجلة.": "No clinic schedule recorded.",
+  "التواريخ والأوقات المتاحة": "Available dates and times",
+  "لا توجد مواعيد متاحة لهذا الطبيب خلال الأيام الأربعة عشر القادمة.":
+    "No appointments are available with this doctor in the next 14 days.",
+  "محجوز": "Booked",
+  "انتهى": "Passed",
+  "تأكيد الحجز": "Confirm booking",
+  "جاري تأكيد الحجز...": "Confirming booking...",
+  "تم تأكيد حجزك.": "Your booking is confirmed.",
+  "يرجى اختيار الخدمة أولاً.": "Please choose a service first.",
+  "هذا الموعد تم حجزه للتو. اختر وقتاً آخر.":
+    "This time was just booked. Please pick another time.",
+  "تعذر إتمام الحجز. حاول مرة أخرى، وإذا استمرت المشكلة تواصل مع إدارة القسم.":
+    "Could not complete the booking. Try again, and if it persists contact the department administration.",
+  "يرجى إدخال سن صحيح بين 10 و 80.": "Please enter a valid age between 10 and 80.",
+  "يرجى اختيار فصيلة الدم.": "Please choose your blood type.",
+  "يرجى اختيار الحالة.": "Please choose your status.",
+  "يرجى إدخال أسبوع حمل صحيح بين 1 و 42.":
+    "Please enter a valid pregnancy week between 1 and 42.",
 };
 
 /**

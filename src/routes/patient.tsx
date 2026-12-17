@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Shell, Panel, Table } from "@/components/Shell";
 import { DataEmpty, DataError, DataLoading } from "@/components/DataState";
 import { PatientCard } from "@/components/PatientCard";
+import { BookingSection } from "@/components/BookingSection";
 import { egp } from "@/data/clinic";
 import { appointmentDate, appointmentTime, fetchPatientData } from "@/lib/clinic-data";
 import { usePreferences } from "@/components/Preferences";
@@ -61,10 +62,20 @@ function PatientPage() {
         <DataLoading />
       ) : query.isError || !data ? (
         <DataError onRetry={() => void query.refetch()} />
-      ) : !p ? (
+      ) : !p && isAdmin ? (
         <Panel title="ملف المريضة">
           <DataEmpty message="لا يوجد ملف مريضة مرتبط بحسابك بعد. تواصل مع إدارة القسم لإنشاء ملفك." />
         </Panel>
+      ) : !p ? (
+        // New patient with no record yet: profile creation + booking.
+        <BookingSection
+          userId={session!.user.id}
+          accountName={(session!.user.user_metadata?.["full_name"] as string | undefined) ?? ""}
+          patient={null}
+          doctors={data.doctors}
+          services={data.services}
+          onChanged={() => void query.refetch()}
+        />
       ) : (
         <>
           {isAdmin && (
@@ -82,6 +93,18 @@ function PatientPage() {
             </select>
           )}
           <PatientCard p={p} />
+          {!isAdmin && (
+            <BookingSection
+              userId={session!.user.id}
+              accountName={
+                (session!.user.user_metadata?.["full_name"] as string | undefined) ?? p.name
+              }
+              patient={p}
+              doctors={data.doctors}
+              services={data.services}
+              onChanged={() => void query.refetch()}
+            />
+          )}
           <Panel title="مواعيدي">
             {myAppointments.length === 0 ? (
               <DataEmpty message="لا توجد مواعيد بعد." />
