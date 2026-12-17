@@ -8,12 +8,12 @@ import { articleCategories, articles, type ArticleCategory } from "@/data/articl
 export const Route = createFileRoute("/library/")({
   head: () => ({
     meta: [
-      { title: "المكتبة التوعوية — قسم النساء والتوليد" },
+      { title: "المكتبة التوعوية — زهراء" },
       {
         name: "description",
         content: "مقالات توعوية قصيرة في الحمل والولادة وصحة المرأة والفحوصات.",
       },
-      { property: "og:title", content: "المكتبة التوعوية — قسم النساء والتوليد" },
+      { property: "og:title", content: "المكتبة التوعوية — زهراء" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

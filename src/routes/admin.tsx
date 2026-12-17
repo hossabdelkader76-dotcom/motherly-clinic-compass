@@ -11,9 +11,9 @@ export const Route = createFileRoute("/admin")({
   beforeLoad: () => requireRole("admin"),
   head: () => ({
     meta: [
-      { title: "لوحة الأدمن — قسم النساء والتوليد" },
+      { title: "لوحة الأدمن — زهراء" },
       { name: "description", content: "إدارة الأطباء والتمريض والمرضى والأسعار." },
-      { property: "og:title", content: "لوحة الأدمن — قسم النساء والتوليد" },
+      { property: "og:title", content: "لوحة الأدمن — زهراء" },
       { property: "og:description", content: "إدارة الأطباء والتمريض والمرضى والأسعار." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

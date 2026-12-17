@@ -131,16 +131,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "قسم النساء والتوليد — نظام الإدارة" },
+      { title: "زهراء — رعاية متكاملة لصحة المرأة" },
       {
         name: "description",
-        content: "Obstetrics & Gynecology department management system. Dashboards for admin, doctors, nursing, and patients.",
+        content:
+          "ZAHRAA — Women's Health & Gynecology. Appointments, cases, and pricing for doctors, nursing, and patients in one place.",
       },
-      { name: "author", content: "Motherly Clinic Compass" },
-      { property: "og:title", content: "Obstetrics & Gynecology — Management System" },
+      { name: "author", content: "ZAHRAA" },
+      { property: "og:title", content: "ZAHRAA — Women's Health & Gynecology" },
       {
         property: "og:description",
-        content: "Dashboards for admin, doctors, nursing, and patients — appointments, cases, and pricing in one place.",
+        content:
+          "Women's health and gynecology care — appointments, cases, and pricing for doctors, nursing, and patients in one place.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -153,9 +155,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap",
       },
-      { rel: "icon", href: "/logo.png", type: "image/png" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),

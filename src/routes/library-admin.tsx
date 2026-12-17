@@ -21,10 +21,7 @@ import {
 export const Route = createFileRoute("/library-admin")({
   beforeLoad: () => requireRole("doctor"),
   head: () => ({
-    meta: [
-      { title: "إدارة مقالات المكتبة — قسم النساء والتوليد" },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: "إدارة مقالات المكتبة — زهراء" }, { name: "robots", content: "noindex" }],
   }),
   component: LibraryAdminPage,
 });

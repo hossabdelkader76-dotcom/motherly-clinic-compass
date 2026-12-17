@@ -30,7 +30,7 @@
  */
 
 @theme inline {
-  --font-sans: "Cairo", system-ui, sans-serif;
+  --font-sans: "Manrope", "Tajawal", system-ui, sans-serif;
   --shadow-soft: var(--shadow-soft-v);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -74,67 +74,81 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Zahraa — Soft Medical Elegance: ivory #FFF9F6, navy #14264C,
+   coral #FF5A66 (deepened to #D93A48 for text/button contrast), peach #FFB4A2. */
 :root {
   color-scheme: light;
-  --radius: 0.75rem;
-  --background: oklch(0.975 0.012 155);
-  --foreground: oklch(0.25 0.025 180);
-  --card: oklch(0.995 0.006 155);
-  --card-foreground: oklch(0.25 0.025 180);
-  --popover: oklch(0.995 0.006 155);
-  --popover-foreground: oklch(0.25 0.025 180);
-  --primary: oklch(0.48 0.09 175);
-  --primary-foreground: oklch(0.99 0.005 155);
-  --secondary: oklch(0.92 0.025 155);
-  --secondary-foreground: oklch(0.34 0.05 175);
-  --muted: oklch(0.945 0.015 165);
-  --muted-foreground: oklch(0.48 0.025 185);
-  --accent: oklch(0.91 0.035 155);
-  --accent-foreground: oklch(0.3 0.06 175);
-  --destructive: oklch(0.577 0.22 27);
+  --radius: 1rem;
+  --background: oklch(0.985 0.008 45);
+  --foreground: oklch(0.26 0.065 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.26 0.065 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.26 0.065 262);
+  --primary: oklch(0.57 0.2 20);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.93 0.035 35);
+  --secondary-foreground: oklch(0.3 0.06 262);
+  --muted: oklch(0.96 0.015 45);
+  --muted-foreground: oklch(0.45 0.04 262);
+  --accent: oklch(0.92 0.04 35);
+  --accent-foreground: oklch(0.3 0.06 262);
+  --destructive: oklch(0.52 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.88 0.02 165);
-  --input: oklch(0.88 0.02 165);
-  --ring: oklch(0.48 0.09 175);
-  --chart-1: oklch(0.48 0.09 175); --chart-2: oklch(0.58 0.09 230); --chart-3: oklch(0.68 0.1 85); --chart-4: oklch(0.57 0.1 35); --chart-5: oklch(0.58 0.08 145);
-  --sidebar: oklch(0.96 0.015 155); --sidebar-foreground: oklch(0.25 0.025 180); --sidebar-primary: oklch(0.48 0.09 175); --sidebar-primary-foreground: oklch(0.99 0.005 155); --sidebar-accent: oklch(0.91 0.035 155); --sidebar-accent-foreground: oklch(0.3 0.06 175); --sidebar-border: oklch(0.88 0.02 165); --sidebar-ring: oklch(0.48 0.09 175);
-  --shadow-soft-v: 0 8px 24px -12px color-mix(in oklab, var(--primary) 25%, transparent);
+  --border: oklch(0.9 0.02 40);
+  --input: oklch(0.9 0.02 40);
+  --ring: oklch(0.57 0.2 20);
+  --chart-1: oklch(0.57 0.2 20);
+  --chart-2: oklch(0.35 0.08 262);
+  --chart-3: oklch(0.8 0.09 40);
+  --chart-4: oklch(0.6 0.1 340);
+  --chart-5: oklch(0.62 0.09 180);
+  --sidebar: oklch(0.985 0.008 45);
+  --sidebar-foreground: oklch(0.26 0.065 262);
+  --sidebar-primary: oklch(0.57 0.2 20);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.92 0.04 35);
+  --sidebar-accent-foreground: oklch(0.3 0.06 262);
+  --sidebar-border: oklch(0.9 0.02 40);
+  --sidebar-ring: oklch(0.57 0.2 20);
+  --shadow-soft-v: 0 10px 30px -14px color-mix(in oklab, oklch(0.26 0.065 262) 28%, transparent);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.19 0.018 185);
-  --foreground: oklch(0.91 0.012 165);
-  --card: oklch(0.235 0.02 185);
-  --card-foreground: oklch(0.91 0.012 165);
-  --popover: oklch(0.235 0.02 185);
-  --popover-foreground: oklch(0.91 0.012 165);
-  --primary: oklch(0.7 0.09 165);
-  --primary-foreground: oklch(0.2 0.025 185);
-  --secondary: oklch(0.3 0.025 180);
-  --secondary-foreground: oklch(0.88 0.015 165);
-  --muted: oklch(0.275 0.02 185);
-  --muted-foreground: oklch(0.72 0.018 175);
-  --accent: oklch(0.32 0.03 170);
-  --accent-foreground: oklch(0.9 0.02 165);
+  --background: oklch(0.2 0.05 262);
+  --foreground: oklch(0.96 0.01 45);
+  --card: oklch(0.25 0.05 262);
+  --card-foreground: oklch(0.96 0.01 45);
+  --popover: oklch(0.25 0.05 262);
+  --popover-foreground: oklch(0.96 0.01 45);
+  --primary: oklch(0.72 0.16 20);
+  --primary-foreground: oklch(0.22 0.05 262);
+  --secondary: oklch(0.32 0.05 262);
+  --secondary-foreground: oklch(0.92 0.02 40);
+  --muted: oklch(0.29 0.045 262);
+  --muted-foreground: oklch(0.78 0.03 262);
+  --accent: oklch(0.34 0.06 30);
+  --accent-foreground: oklch(0.94 0.02 40);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.7 0.09 165);
-  --chart-1: oklch(0.7 0.09 165);
-  --chart-2: oklch(0.72 0.09 230);
-  --chart-3: oklch(0.78 0.11 85);
-  --chart-4: oklch(0.72 0.1 35);
-  --chart-5: oklch(0.72 0.08 145);
-  --sidebar: oklch(0.22 0.02 185);
-  --sidebar-foreground: oklch(0.91 0.012 165);
-  --sidebar-primary: oklch(0.7 0.09 165);
-  --sidebar-primary-foreground: oklch(0.2 0.025 185);
-  --sidebar-accent: oklch(0.32 0.03 170);
-  --sidebar-accent-foreground: oklch(0.9 0.02 165);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.7 0.09 165);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.72 0.16 20);
+  --chart-1: oklch(0.72 0.16 20);
+  --chart-2: oklch(0.75 0.08 262);
+  --chart-3: oklch(0.82 0.09 40);
+  --chart-4: oklch(0.72 0.1 340);
+  --chart-5: oklch(0.72 0.09 180);
+  --sidebar: oklch(0.22 0.05 262);
+  --sidebar-foreground: oklch(0.96 0.01 45);
+  --sidebar-primary: oklch(0.72 0.16 20);
+  --sidebar-primary-foreground: oklch(0.22 0.05 262);
+  --sidebar-accent: oklch(0.34 0.06 30);
+  --sidebar-accent-foreground: oklch(0.94 0.02 40);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.72 0.16 20);
+  --shadow-soft-v: 0 10px 30px -14px rgb(0 0 0 / 55%);
 }
 
 @layer base {
@@ -148,16 +162,42 @@
   }
 }
 
-body { font-family: var(--font-sans); transition: background-color 180ms ease, color 180ms ease; }
+body {
+  font-family: var(--font-sans);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
 
 @utility bg-hero {
-  background: radial-gradient(circle at 15% 10%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 45%), var(--background);
+  /* Soft petal-like peach/coral washes over ivory, echoing the Zahraa logo. */
+  background:
+    radial-gradient(
+      ellipse 55% 40% at 88% 6%,
+      color-mix(in oklab, oklch(0.8 0.09 40) 38%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 8% 18%,
+      color-mix(in oklab, var(--primary) 14%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 70% 90%,
+      color-mix(in oklab, oklch(0.8 0.09 40) 22%, transparent),
+      transparent 65%
+    ),
+    var(--background);
 }
 
 /* Indeterminate top progress bar for pending route transitions (__root.tsx). */
 @keyframes route-progress {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(400%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
 }
 
 @utility animate-route-progress {
@@ -165,5 +205,7 @@ body { font-family: var(--font-sans); transition: background-color 180ms ease, c
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-route-progress { animation: none; }
+  .animate-route-progress {
+    animation: none;
+  }
 }

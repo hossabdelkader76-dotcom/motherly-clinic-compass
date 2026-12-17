@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { doctors, services } from "@/data/clinic";
 import { fetchHomeCounts } from "@/lib/clinic-data";
 import { PreferencesBar, usePreferences } from "@/components/Preferences";
+import { Brand, BrandFooter } from "@/components/Brand";
 import { SignUpForm } from "@/components/SignUpForm";
 import { SignInForm } from "@/components/SignInForm";
 import { roleHome, useAuth } from "@/lib/auth";
@@ -22,28 +23,30 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     meta: [
-      { title: "قسم النساء والتوليد — نظام الإدارة" },
+      { title: "زهراء — رعاية متكاملة لصحة المرأة" },
       {
         name: "description",
         content:
-          "One system for doctors, nursing, and patients — appointments, cases, and pricing in one place.",
+          "ZAHRAA — Women's Health & Gynecology. Appointments, cases, and pricing for doctors, nursing, and patients in one place.",
       },
-      { property: "og:title", content: "Obstetrics & Gynecology — Management System" },
+      { property: "og:title", content: "ZAHRAA — Women's Health & Gynecology" },
       {
         property: "og:description",
-        content: "Dashboards for admin, doctors, nursing, and patients — appointments, cases, and pricing in one place.",
+        content:
+          "Women's health and gynecology care — appointments, cases, and pricing for doctors, nursing, and patients in one place.",
       },
-      { property: "og:image", content: "https://motherly-clinic-compass.vercel.app/logo.png" },
+      { property: "og:image", content: "https://motherly-clinic-compass.vercel.app/logo.svg" },
       { property: "og:url", content: "https://motherly-clinic-compass.vercel.app" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://motherly-clinic-compass.vercel.app/logo.png" },
-      { name: "twitter:title", content: "Obstetrics & Gynecology — Management System" },
+      { name: "twitter:image", content: "https://motherly-clinic-compass.vercel.app/logo.svg" },
+      { name: "twitter:title", content: "ZAHRAA — Women's Health & Gynecology" },
       {
         name: "twitter:description",
-        content: "Dashboards for admin, doctors, nursing, and patients — appointments, cases, and pricing in one place.",
+        content:
+          "Women's health and gynecology care — appointments, cases, and pricing for doctors, nursing, and patients in one place.",
       },
-      { property: "og:site_name", content: "Motherly Clinic Compass" },
+      { property: "og:site_name", content: "ZAHRAA" },
       { property: "og:locale", content: "en_US" },
     ],
   }),
@@ -117,27 +120,36 @@ function Index() {
   }
 
   return (
-    <div className="min-h-screen bg-hero">
-      <div className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
-        <div className="flex justify-end">
+    <div className="flex min-h-screen flex-col bg-hero">
+      <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-10">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Brand />
           <PreferencesBar />
         </div>
 
-        <img
-          src="/logo.png"
-          alt="Motherly Clinic Compass Logo"
-          width={64}
-          height={64}
-          decoding="async"
-          className="aspect-square h-16 w-16 rounded-2xl border bg-card p-1.5 object-contain shadow-soft"
-        />
-
-        <h1 className="mt-6 text-4xl font-bold leading-tight sm:text-5xl">
-          {t("قسم النساء والتوليد")}
-        </h1>
-        <p className="mt-3 max-w-xl text-lg text-muted-foreground">
-          {t("نظام واحد يجمع الأطباء والتمريض والمرضى — المواعيد، الحالات، والأسعار في مكان واحد.")}
-        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-6">
+          <img
+            src="/logo.svg"
+            alt="ZAHRAA | زهراء"
+            width={512}
+            height={560}
+            decoding="async"
+            className="h-36 w-auto rounded-3xl border bg-card object-contain p-2 shadow-soft sm:h-44"
+          />
+          <div className="min-w-64 flex-1">
+            <p className="inline-block rounded-full border border-primary/30 bg-card px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">
+              {t("رعاية متكاملة لصحة المرأة")}
+            </p>
+            <h1 className="mt-3 text-5xl font-extrabold leading-tight text-foreground sm:text-6xl">
+              {t("زهراء")}
+            </h1>
+            <p className="mt-3 max-w-xl text-lg text-muted-foreground">
+              {t(
+                "نظام واحد يجمع الأطباء والتمريض والمرضى — المواعيد، الحالات، والأسعار في مكان واحد.",
+              )}
+            </p>
+          </div>
+        </div>
 
         <div className="mt-6 flex flex-wrap gap-6 text-sm text-muted-foreground">
           <span>
@@ -220,6 +232,7 @@ function Index() {
           ))}
         </div>
       </div>
+      <BrandFooter />
     </div>
   );
 }

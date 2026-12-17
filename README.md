@@ -1,4 +1,4 @@
-# Motherly Clinic Compass — Obstetrics & Gynecology Management System
+# ZAHRAA | زهراء — Women's Health & Gynecology
 
 A bilingual (Arabic/English, RTL-aware) web app for running an obstetrics & gynecology department: doctors, nurses, patients, appointments, bills, and service pricing, with a separate interface per role.
 

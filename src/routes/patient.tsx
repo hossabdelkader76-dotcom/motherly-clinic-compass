@@ -16,9 +16,9 @@ export const Route = createFileRoute("/patient")({
   beforeLoad: () => requireRole("patient"),
   head: () => ({
     meta: [
-      { title: "واجهة المريضة — قسم النساء والتوليد" },
+      { title: "واجهة المريضة — زهراء" },
       { name: "description", content: "ملف المريضة ومواعيدها والفواتير وقائمة الأسعار." },
-      { property: "og:title", content: "واجهة المريضة — قسم النساء والتوليد" },
+      { property: "og:title", content: "واجهة المريضة — زهراء" },
       { property: "og:description", content: "ملف المريضة ومواعيدها والفواتير وقائمة الأسعار." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

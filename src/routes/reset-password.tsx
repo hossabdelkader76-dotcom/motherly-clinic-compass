@@ -12,10 +12,7 @@ import {
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
-    meta: [
-      { title: "تعيين كلمة مرور جديدة — قسم النساء والتوليد" },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: "تعيين كلمة مرور جديدة — زهراء" }, { name: "robots", content: "noindex" }],
   }),
   component: ResetPasswordPage,
 });

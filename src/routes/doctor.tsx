@@ -12,9 +12,9 @@ export const Route = createFileRoute("/doctor")({
   beforeLoad: () => requireRole("doctor"),
   head: () => ({
     meta: [
-      { title: "واجهة الدكتور — قسم النساء والتوليد" },
+      { title: "واجهة الدكتور — زهراء" },
       { name: "description", content: "مواعيد الطبيب وحالاته وتفاصيل المريضات." },
-      { property: "og:title", content: "واجهة الدكتور — قسم النساء والتوليد" },
+      { property: "og:title", content: "واجهة الدكتور — زهراء" },
       { property: "og:description", content: "مواعيد الطبيب وحالاته وتفاصيل المريضات." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

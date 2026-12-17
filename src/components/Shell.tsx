@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { PreferencesBar, usePreferences } from "@/components/Preferences";
+import { Brand, BrandFooter } from "@/components/Brand";
 import { roleHome, useAuth, type AppRole } from "@/lib/auth";
 
 const roles = [
@@ -37,14 +38,11 @@ export function Shell({ title, subtitle, requiredRole, children }: { title: stri
   const visibleRoles = roles.filter((r) => role === "admin" || r.role === role);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center justify-between gap-3">
-            <Link to="/" className="flex items-center gap-2 font-bold text-primary">
-              <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">♀</span>
-              {t("قسم النساء والتوليد")}
-            </Link>
+            <Brand />
             <div className="sm:hidden"><PreferencesBar /></div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -69,13 +67,14 @@ export function Shell({ title, subtitle, requiredRole, children }: { title: stri
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <h1 className="text-2xl font-bold sm:text-3xl">{t(title)}</h1>
         <p className="mt-1 text-muted-foreground">{t(subtitle)}</p>
         <div className="mt-6 space-y-6">
           {allowed ? children : <p className="text-muted-foreground">{t("جاري التحقق من الجلسة...")}</p>}
         </div>
       </main>
+      <BrandFooter />
     </div>
   );
 }
