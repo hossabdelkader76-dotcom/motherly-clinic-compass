@@ -3,6 +3,8 @@ import { redirect } from "@tanstack/react-router";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
+export { authErrorKey } from "@/lib/auth-errors";
+
 export type AppRole = "admin" | "doctor" | "nurse" | "patient";
 
 export const roleHome: Record<AppRole, "/admin" | "/doctor" | "/nurse" | "/patient"> = {
@@ -36,36 +38,11 @@ export async function requireRole(allowed: AppRole) {
   const {
     data: { session },
   } = await supabase.auth.getSession();
-  if (!session) throw redirect({ to: "/" });
+  if (!session) throw redirect({ to: "/", search: { notice: "sign-in-required" } });
   const role = await fetchRole(session.user.id);
-  if (!role) throw redirect({ to: "/" });
+  if (!role) throw redirect({ to: "/", search: { notice: "role-pending" } });
   if (role !== "admin" && role !== allowed) throw redirect({ to: roleHome[role] });
   return { role };
-}
-
-/** Map common Supabase auth errors to Arabic dictionary keys for t(). */
-export function authErrorKey(message: string, fallback: string): string {
-  const m = message.toLowerCase();
-  if (m.includes("invalid login credentials")) return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
-  if (m.includes("email not confirmed")) return "يرجى تأكيد بريدك الإلكتروني أولاً.";
-  if (m.includes("already registered") || m.includes("already been registered"))
-    return "هذا البريد مسجل بالفعل. جرّب تسجيل الدخول.";
-  if (
-    m.includes("password") &&
-    (m.includes("weak") || m.includes("at least") || m.includes("short"))
-  )
-    return "كلمة المرور ضعيفة. استخدم كلمة مرور أطول.";
-  if (m.includes("rate limit") || m.includes("too many"))
-    return "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.";
-  if (m.includes("database error") || m.includes("saving new user"))
-    return "حدث خطأ في قاعدة البيانات أثناء إنشاء الحساب. حاول مرة أخرى لاحقاً.";
-  if (m.includes("sending") && m.includes("email"))
-    return "تعذر إرسال بريد التأكيد. حاول مرة أخرى لاحقاً.";
-  if (m.includes("signups not allowed") || m.includes("signup is disabled"))
-    return "إنشاء الحسابات غير متاح حالياً.";
-  if (m.includes("invalid email") || m.includes("unable to validate email"))
-    return "البريد الإلكتروني غير صالح.";
-  return fallback;
 }
 
 type AuthContextValue = {

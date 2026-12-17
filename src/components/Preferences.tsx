@@ -142,9 +142,6 @@ const english: Record<string, string> = {
   "موعدك القادم": "Your next appointment",
   "مع": "with",
   "فصيلة الدم": "Blood type",
-  "Light mode": "Light mode",
-  "Dark mode": "Dark mode",
-  "Language": "Language",
   "قسم النساء والتوليد — نظام الإدارة": "Obstetrics & Gynecology — Management",
   "إنشاء حساب": "Create account",
   "أنشئ حساباً واختر نوعه للبدء.": "Create an account and choose your role to get started.",
@@ -225,9 +222,43 @@ const english: Record<string, string> = {
   "المقالات الحالية": "Current articles",
   "تعديل": "Edit",
   "حذف": "Delete",
-  "Active Patients": "Active Patients",
-  "Clear-Priced Services": "Clear-Priced Services",
-  "One unified system bringing doctors, nurses, and patients together — appointments, cases, and pricing in one place.": "One unified system bringing doctors, nurses, and patients together — appointments, cases, and pricing in one place.",
+  "الوضع الفاتح": "Light mode",
+  "الوضع الداكن": "Dark mode",
+  "اللغة": "Language",
+  "يرجى تسجيل الدخول أولاً للوصول إلى هذه الصفحة.": "Please sign in first to access this page.",
+  "حسابك لا يملك صلاحية الوصول بعد. تواصل مع الأدمن لتفعيل دورك.": "Your account does not have access yet. Contact the admin to activate your role.",
+  "إغلاق": "Dismiss",
+  "هذا الحقل مطلوب.": "This field is required.",
+  "يرجى إدخال البريد الإلكتروني.": "Please enter your email address.",
+  "يرجى إدخال كلمة المرور.": "Please enter your password.",
+  "كلمة المرور قصيرة. استخدم 6 أحرف على الأقل.": "Password is too short. Use at least 6 characters.",
+  "6 أحرف على الأقل.": "At least 6 characters.",
+  "تأكيد كلمة المرور": "Confirm password",
+  "يرجى تأكيد كلمة المرور.": "Please confirm your password.",
+  "كلمتا المرور غير متطابقتين.": "Passwords do not match.",
+  "رقم الهاتف غير صالح.": "The phone number is invalid.",
+  "إظهار كلمة المرور": "Show password",
+  "إخفاء كلمة المرور": "Hide password",
+  "نسيت كلمة المرور؟": "Forgot your password?",
+  "جاري إرسال رابط الاستعادة...": "Sending reset link...",
+  "إذا كان هذا البريد مسجلاً، ستصلك رسالة فيها رابط لاستعادة كلمة المرور.": "If this email is registered, you will receive a password reset link.",
+  "تعذر إرسال رابط الاستعادة. حاول مرة أخرى لاحقاً.": "Could not send the reset link. Try again later.",
+  "تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.": "Could not reach the server. Check your internet connection and try again.",
+  "حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.": "A server error occurred. Please try again shortly.",
+  "تعيين كلمة مرور جديدة": "Set a new password",
+  "كلمة المرور الجديدة": "New password",
+  "حفظ كلمة المرور": "Save password",
+  "جاري الحفظ...": "Saving...",
+  "تم تغيير كلمة المرور. يمكنك الآن تسجيل الدخول.": "Password changed. You can now sign in.",
+  "تعذر تغيير كلمة المرور.": "Could not change the password.",
+  "رابط الاستعادة غير صالح أو منتهي. اطلب رابطاً جديداً من صفحة تسجيل الدخول.": "This reset link is invalid or expired. Request a new one from the sign-in page.",
+  "جاري التحميل...": "Loading...",
+  "الصفحة غير موجودة": "Page not found",
+  "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.": "The page you're looking for doesn't exist or has been moved.",
+  "العودة للرئيسية": "Go home",
+  "تعذر تحميل هذه الصفحة": "This page didn't load",
+  "حدث خطأ من جهتنا. جرّب التحديث أو عد إلى الصفحة الرئيسية.": "Something went wrong on our end. You can try refreshing or head back home.",
+  "حاول مرة أخرى": "Try again",
 };
 
 type PreferencesContextValue = {
@@ -292,9 +323,9 @@ export function PreferencesBar() {
         <button
           type="button"
           className={`${controlClass} ${theme === "light" ? "bg-accent" : ""}`}
-          aria-label={language === "ar" ? "الوضع الفاتح" : t("Light mode")}
+          aria-label={t("الوضع الفاتح")}
           aria-pressed={theme === "light"}
-          title={language === "ar" ? "الوضع الفاتح" : t("Light mode")}
+          title={t("الوضع الفاتح")}
           onClick={() => setTheme("light")}
         >
           <Sun className="size-4" />
@@ -302,9 +333,9 @@ export function PreferencesBar() {
         <button
           type="button"
           className={`${controlClass} ${theme === "dark" ? "bg-accent" : ""}`}
-          aria-label={language === "ar" ? "الوضع الداكن" : t("Dark mode")}
+          aria-label={t("الوضع الداكن")}
           aria-pressed={theme === "dark"}
-          title={language === "ar" ? "الوضع الداكن" : t("Dark mode")}
+          title={t("الوضع الداكن")}
           onClick={() => setTheme("dark")}
         >
           <Moon className="size-4" />
@@ -312,9 +343,9 @@ export function PreferencesBar() {
       </div>
       <label className="flex h-10 items-center gap-2 rounded-md border bg-background px-2.5 text-sm">
         <Languages className="size-4 text-muted-foreground" />
-        <span className="sr-only">{language === "ar" ? "اللغة" : t("Language")}</span>
+        <span className="sr-only">{t("اللغة")}</span>
         <select
-          aria-label={language === "ar" ? "اللغة" : t("Language")}
+          aria-label={t("اللغة")}
           className="bg-transparent outline-none"
           value={language}
           onChange={(event) => setLanguage(event.target.value as Language)}

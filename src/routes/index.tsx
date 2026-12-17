@@ -1,22 +1,35 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { doctors, patients, services } from "@/data/clinic";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { X } from "lucide-react";
+import { doctors, services } from "@/data/clinic";
 import { PreferencesBar, usePreferences } from "@/components/Preferences";
 import { SignUpForm } from "@/components/SignUpForm";
 import { SignInForm } from "@/components/SignInForm";
 import { roleHome, useAuth } from "@/lib/auth";
 
+type HomeNotice = "sign-in-required" | "role-pending";
+
 export const Route = createFileRoute("/")({
+  // Set by requireRole/Shell when a logged-out visitor hits a role page,
+  // so home can explain why they landed here instead of bouncing silently.
+  validateSearch: (search: Record<string, unknown>): { notice?: HomeNotice | undefined } => ({
+    notice:
+      search["notice"] === "sign-in-required" || search["notice"] === "role-pending"
+        ? search["notice"]
+        : undefined,
+  }),
   head: () => ({
     meta: [
-      { title: "Obstetrics & Gynecology — Management System" },
+      { title: "قسم النساء والتوليد — نظام الإدارة" },
       {
         name: "description",
-        content: "Motherly Clinic Compass — Interfaces for admin, doctor, nurse, and patient.",
+        content:
+          "نظام واحد يجمع الأطباء والتمريض والمرضى — المواعيد، الحالات، والأسعار في مكان واحد.",
       },
-      { property: "og:title", content: "Obstetrics & Gynecology — Management System" },
+      { property: "og:title", content: "قسم النساء والتوليد — نظام الإدارة" },
       {
         property: "og:description",
-        content: "Interfaces for admin, doctor, nurse, and patient.",
+        content: "واجهات للأدمن والدكتور والتمريض والمريضة.",
       },
       { property: "og:image", content: "https://motherly-clinic-compass.vercel.app/logo.png" },
       { property: "og:url", content: "https://motherly-clinic-compass.vercel.app" },
@@ -28,17 +41,63 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Titles/descriptions are Arabic dictionary keys for t(); English comes
+// from Preferences.tsx. Passing English here leaves Arabic mode untranslated.
 const cards = [
-  { to: "/admin", title: "Admin", desc: "Doctors, nursing, patients, pricing, and revenue" },
-  { to: "/doctor", title: "Doctor", desc: "Appointments, cases, and individual patient details" },
-  { to: "/nurse", title: "Nurse", desc: "Tasks, vital signs, and rooms" },
-  { to: "/patient", title: "Patient", desc: "My profile, appointments, and invoices" },
-  { to: "/library", title: "المكتبة التوعوية", desc: "مقالات قصيرة في الحمل والولادة وصحة المرأة والفحوصات والمتابعة" },
+  {
+    to: "/admin",
+    title: "الأدمن",
+    desc: "الأطباء، التمريض، المرضى، الأسعار والإيرادات",
+    requiresAuth: true,
+  },
+  {
+    to: "/doctor",
+    title: "الدكتور",
+    desc: "المواعيد، الحالات، وتفاصيل كل مريضة",
+    requiresAuth: true,
+  },
+  { to: "/nurse", title: "التمريض", desc: "المهام، العلامات الحيوية، والغرف", requiresAuth: true },
+  { to: "/patient", title: "المريضة", desc: "ملفي، مواعيدي، والفواتير", requiresAuth: true },
+  {
+    to: "/library",
+    title: "المكتبة التوعوية",
+    desc: "مقالات قصيرة في الحمل والولادة وصحة المرأة والفحوصات والمتابعة",
+    requiresAuth: false,
+  },
 ] as const;
 
 function Index() {
   const { language, t } = usePreferences();
   const { session, role, loading, signOut } = useAuth();
+  const { notice: searchNotice } = Route.useSearch();
+  const [notice, setNotice] = useState<HomeNotice | null>(searchNotice ?? null);
+  const [highlightSignIn, setHighlightSignIn] = useState(false);
+  const noticeRef = useRef<HTMLDivElement>(null);
+
+  // Arriving from a role-page redirect: show the notice and bring the
+  // sign-in form into view.
+  useEffect(() => {
+    if (!searchNotice) return;
+    setNotice(searchNotice);
+    setHighlightSignIn(searchNotice === "sign-in-required");
+    noticeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [searchNotice]);
+
+  function handleCardClick(event: MouseEvent, requiresAuth: boolean) {
+    // Logged-out visitors stay on this page (typed form text is preserved)
+    // and get an explanation instead of a silent bounce. The link keeps
+    // its real href, so open-in-new-tab still goes to the role page,
+    // which redirects back here with ?notice=sign-in-required.
+    if (!requiresAuth || loading || session) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+      return;
+    event.preventDefault();
+    setNotice("sign-in-required");
+    setHighlightSignIn(true);
+    document.getElementById("sign-in")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    document.getElementById("sign-in-email")?.focus({ preventScroll: true });
+  }
+
   return (
     <div className="min-h-screen bg-hero">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
@@ -49,31 +108,54 @@ function Index() {
         <img
           src="/logo.png"
           alt="Motherly Clinic Compass Logo"
-          className="h-16 w-16 rounded-2xl border bg-card p-1.5 object-contain shadow-soft"
+          width={64}
+          height={64}
+          decoding="async"
+          className="aspect-square h-16 w-16 rounded-2xl border bg-card p-1.5 object-contain shadow-soft"
         />
 
         <h1 className="mt-6 text-4xl font-bold leading-tight sm:text-5xl">
-          {t("Obstetrics & Gynecology")}
+          {t("قسم النساء والتوليد")}
         </h1>
         <p className="mt-3 max-w-xl text-lg text-muted-foreground">
-          {t(
-            "One unified system bringing doctors, nurses, and patients together — appointments, cases, and pricing in one place."
-          )}
+          {t("نظام واحد يجمع الأطباء والتمريض والمرضى — المواعيد، الحالات، والأسعار في مكان واحد.")}
         </p>
 
         <div className="mt-6 flex flex-wrap gap-6 text-sm text-muted-foreground">
           <span>
-            <b className="text-foreground">{doctors.length}</b> {t("Doctors")}
+            <b className="text-foreground">{doctors.length}</b> {t("الأطباء")}
           </span>
           <span>
-            <b className="text-foreground">{patients.length}</b> {t("Active Patients")}
-          </span>
-          <span>
-            <b className="text-foreground">{services.length}</b> {t("Clear-Priced Services")}
+            <b className="text-foreground">{services.length}</b> {t("خدمة بأسعار واضحة")}
           </span>
         </div>
 
         <div className="mt-8 space-y-6">
+          {notice && (
+            <div
+              ref={noticeRef}
+              role="alert"
+              className="flex scroll-mt-6 items-start justify-between gap-3 rounded-2xl border border-primary/40 bg-primary/5 p-4 text-sm font-medium"
+            >
+              <p>
+                {notice === "sign-in-required"
+                  ? t("يرجى تسجيل الدخول أولاً للوصول إلى هذه الصفحة.")
+                  : t("حسابك لا يملك صلاحية الوصول بعد. تواصل مع الأدمن لتفعيل دورك.")}
+              </p>
+              <button
+                type="button"
+                aria-label={t("إغلاق")}
+                onClick={() => {
+                  setNotice(null);
+                  setHighlightSignIn(false);
+                }}
+                className="shrink-0 text-muted-foreground hover:text-foreground"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+          )}
+
           {!loading && session ? (
             <section className="rounded-2xl border bg-card p-5 shadow-soft sm:p-6">
               <h2 className="text-xl font-semibold">{t("أنت مسجل الدخول بالفعل.")}</h2>
@@ -98,7 +180,7 @@ function Index() {
             </section>
           ) : (
             <>
-              <SignInForm />
+              <SignInForm highlighted={highlightSignIn} />
               <SignUpForm />
             </>
           )}
@@ -109,6 +191,7 @@ function Index() {
             <Link
               key={c.to}
               to={c.to}
+              onClick={(event) => handleCardClick(event, c.requiresAuth)}
               className="group rounded-2xl border bg-card p-6 shadow-soft transition hover:-translate-y-0.5 hover:border-primary"
             >
               <div className="text-xl font-semibold group-hover:text-primary">

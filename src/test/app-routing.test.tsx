@@ -14,4 +14,31 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the library list for /library", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/library");
+
+    expect(matches.at(-1)?.routeId).toBe("/library/");
+  });
+
+  // Regression: library.tsx used to be a parent route with no <Outlet />,
+  // so article URLs rendered the list instead of the article body.
+  it("matches the article page (not the list) for /library/<slug>", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/library/sample-pregnancy-follow-up");
+
+    expect(matches.at(-1)?.routeId).toBe("/library/$slug");
+    expect(matches.map((m) => m.routeId)).not.toContain("/library/");
+  });
+
+  it("matches the reset-password page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/reset-password");
+
+    expect(matches.at(-1)?.routeId).toBe("/reset-password");
+  });
 });

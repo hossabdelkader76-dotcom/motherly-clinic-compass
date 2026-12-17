@@ -25,8 +25,10 @@ export function Shell({ title, subtitle, requiredRole, children }: { title: stri
 
   useEffect(() => {
     if (loading) return;
-    if (!session || !role) {
-      void navigate({ to: "/" });
+    if (!session) {
+      void navigate({ to: "/", search: { notice: "sign-in-required" } });
+    } else if (!role) {
+      void navigate({ to: "/", search: { notice: "role-pending" } });
     } else if (required && role !== "admin" && role !== required) {
       void navigate({ to: roleHome[role] });
     }

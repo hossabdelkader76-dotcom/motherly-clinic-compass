@@ -153,3 +153,17 @@ body { font-family: var(--font-sans); transition: background-color 180ms ease, c
 @utility bg-hero {
   background: radial-gradient(circle at 15% 10%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 45%), var(--background);
 }
+
+/* Indeterminate top progress bar for pending route transitions (__root.tsx). */
+@keyframes route-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+@utility animate-route-progress {
+  animation: route-progress 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-route-progress { animation: none; }
+}
