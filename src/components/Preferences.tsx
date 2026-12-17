@@ -142,7 +142,7 @@ const english: Record<string, string> = {
   "موعدك القادم": "Your next appointment",
   "مع": "with",
   "فصيلة الدم": "Blood type",
-  "قسم النساء والتوليد — نظام الإدارة": "Obstetrics & Gynecology — Management",
+  "قسم النساء والتوليد — نظام الإدارة": "Obstetrics & Gynecology — Management System",
   "إنشاء حساب": "Create account",
   "أنشئ حساباً واختر نوعه للبدء.": "Create an account and choose your role to get started.",
   "الاسم الكامل": "Full name",
@@ -259,7 +259,35 @@ const english: Record<string, string> = {
   "تعذر تحميل هذه الصفحة": "This page didn't load",
   "حدث خطأ من جهتنا. جرّب التحديث أو عد إلى الصفحة الرئيسية.": "Something went wrong on our end. You can try refreshing or head back home.",
   "حاول مرة أخرى": "Try again",
+  "نظام الإدارة": "Management System",
+  "مقال تجريبي: متابعة الحمل": "Sample: Pregnancy follow-up",
+  "مقال تجريبي: صحة المرأة": "Sample: Women's health",
+  "مقال تجريبي: الفحوصات والمتابعة": "Sample: Checkups & follow-up",
+  "مقال تجريبي: التوعية بسرطان عنق الرحم": "Sample: Cervical cancer awareness",
+  "يُستبدل بمقال مُراجَع": "replace with reviewed article",
 };
+
+/**
+ * Route head() titles are authored in Arabic (the default language), so the
+ * tab title does not follow the language switcher by itself. Translate it
+ * segment by segment ("Page — Section") in whichever direction is needed;
+ * unknown segments (e.g. a future article title) are left as-is.
+ */
+export function translateTitle(title: string, language: Language): string {
+  if (language === "en") {
+    if (english[title]) return english[title];
+    return title
+      .split(" — ")
+      .map((part) => english[part] ?? part)
+      .join(" — ");
+  }
+  const arabicByEnglish = new Map(Object.entries(english).map(([ar, en]) => [en, ar]));
+  if (arabicByEnglish.has(title)) return arabicByEnglish.get(title) as string;
+  return title
+    .split(" — ")
+    .map((part) => arabicByEnglish.get(part) ?? part)
+    .join(" — ");
+}
 
 type PreferencesContextValue = {
   language: Language;
@@ -295,6 +323,22 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("clinic-language", language);
     localStorage.setItem("clinic-theme", theme);
   }, [language, theme, ready]);
+
+  // Keep the tab title in the selected language, including after client-side
+  // navigations where the router rewrites <title> from the route's head().
+  useEffect(() => {
+    if (!ready) return;
+    const apply = () => {
+      const translated = translateTitle(document.title, language);
+      if (translated !== document.title) document.title = translated;
+    };
+    apply();
+    const titleElement = document.querySelector("title");
+    if (!titleElement) return;
+    const observer = new MutationObserver(apply);
+    observer.observe(titleElement, { childList: true, characterData: true, subtree: true });
+    return () => observer.disconnect();
+  }, [language, ready]);
 
   const value = {
     language,
